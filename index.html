@@ -1,0 +1,3844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEN AI LABS | Portfólio de Inteligência Artificial Generativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ================= DESIGN TOKENS & PALETA CORPORATIVA ================= */
+    :root {
+      --primary-blue: #0a3c5c;
+      --primary-blue-dark: #072b42;
+      --accent-gold: #c5a059;
+      --dark-btn: #1a1615;
+      --dark-btn-hover: #332d2b;
+      --text-dark: #222222;
+      --text-muted: #555555;
+      --bg-light: #ffffff;
+      --input-bg: #f3f3f3;
+      --border-card: #d9dfe4;
+      --whatsapp-green: #25d366;
+      --danger-red: #dc2626;
+      --success-green: #15803d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================= 1. CABEÇALHO STICKY ================= */
+    header {
+      background: #ffffff;
+      height: 85px;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    .header-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Logo Estilizada GEN AI LABS */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 36px;
+      border-top: 3px solid var(--accent-gold);
+      padding-top: 4px;
+    }
+
+    .logo-icon span {
+      display: block;
+      width: 4px;
+      background-color: var(--primary-blue);
+    }
+
+    .logo-icon span:nth-child(1) { height: 24px; }
+    .logo-icon span:nth-child(2) { height: 29px; background-color: var(--accent-gold); }
+    .logo-icon span:nth-child(3) { height: 24px; }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .logo-subtitle {
+      font-size: 9px;
+      font-weight: 600;
+      color: #666666;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Menu de Navegação */
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      height: 85px;
+    }
+
+    nav ul li {
+      height: 100%;
+    }
+
+    nav ul li a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 20px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: all 0.25s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary-blue);
+      background-color: rgba(10, 60, 92, 0.04);
+    }
+
+    nav ul li a.active {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    /* Ações à Direita do Cabeçalho */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: #f0f4f8;
+      color: var(--primary-blue);
+    }
+
+    .btn-header-auth {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-header-auth:hover {
+      background-color: var(--primary-blue-dark);
+    }
+
+    .btn-header-new-proj {
+      background-color: var(--dark-btn);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .btn-header-new-proj:hover {
+      background-color: var(--dark-btn-hover);
+    }
+
+    .user-badge-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #eef6fb;
+      border: 1px solid #bae6fd;
+      color: var(--primary-blue);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .user-logout-mini {
+      background: none;
+      border: none;
+      color: var(--danger-red);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .admin-trigger-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      border: 1px solid var(--border-card);
+      padding: 8px 12px;
+      border-radius: 4px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .admin-trigger-link:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Barra de Busca Expansível */
+    .search-bar {
+      display: none;
+      background: #f8f9fa;
+      padding: 14px 20px;
+      border-bottom: 1px solid #e5e5e5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-bar.open {
+      display: block;
+    }
+
+    .search-bar-inner {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+      border-radius: 4px;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--primary-blue);
+    }
+
+    /* ================= 2. BANNER HERO INTERATIVO ================= */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      background: linear-gradient(135deg, rgba(7, 29, 46, 0.90), rgba(10, 60, 92, 0.88)),
+                  url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 55px 20px 115px;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.28;
+      min-height: 102px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 34px;
+      background-color: var(--accent-gold);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    /* Botões Rápidos no Hero */
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn-hero-primary {
+      background-color: #ffffff;
+      color: var(--primary-blue);
+      border: none;
+      padding: 13px 26px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-hero-secondary {
+      background-color: var(--dark-btn);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 13px 26px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      background-color: var(--dark-btn-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Contadores Animados em Tempo Real */
+    .hero-counters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 18px 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .counter-item strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .counter-item span {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= 3. CAIXA FLUTUANTE CONTATO RÁPIDO ================= */
+    .blue-transition-band {
+      background-color: var(--primary-blue);
+      position: relative;
+      padding-bottom: 185px;
+    }
+
+    .quick-contact-wrapper {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+      transform: translateY(-65px);
+    }
+
+    .quick-contact-box {
+      background: #ffffff;
+      padding: 34px 42px 38px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .quick-contact-box h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 22px;
+    }
+
+    .quick-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 200px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .quick-form input {
+      height: 46px;
+      background-color: var(--input-bg);
+      border: 1px solid transparent;
+      padding: 0 16px;
+      font-size: 13px;
+      color: var(--text-dark);
+      outline: none;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .quick-form input:focus {
+      border-color: var(--primary-blue);
+      background-color: #ffffff;
+    }
+
+    .btn-dark {
+      height: 46px;
+      background-color: var(--dark-btn);
+      color: #ffffff;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+    }
+
+    .btn-dark:hover {
+      background-color: var(--dark-btn-hover);
+    }
+
+    .btn-dark:active {
+      transform: scale(0.98);
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      background-color: #eef6fb;
+      border-left: 4px solid var(--primary-blue);
+      display: none;
+      text-align: left;
+      border-radius: 3px;
+    }
+
+    /* ================= 4. PLAYGROUND INTERATIVO DE IA ================= */
+    .playground-wrapper {
+      max-width: 1060px;
+      margin: -15px auto 0;
+      padding: 0 20px;
+    }
+
+    .playground-card {
+      background: #0d1b2a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 30px;
+      color: #ffffff;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .playground-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .playground-title-group h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .playground-title-group p {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .playground-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--primary-blue);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .tool-workspace {
+      display: none;
+    }
+
+    .tool-workspace.active {
+      display: block;
+    }
+
+    .tool-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tool-field {
+      margin-bottom: 12px;
+    }
+
+    .tool-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .tool-field input,
+    .tool-field select,
+    .tool-field textarea {
+      width: 100%;
+      background: #1b263b;
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .tool-field input:focus,
+    .tool-field select:focus,
+    .tool-field textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    .tool-sample-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sample-mini {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sample-mini:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+
+    .playground-terminal {
+      background: #070f18;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 16px;
+      min-height: 185px;
+      max-height: 330px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+
+    /* Variantes claras para uso dentro do Modal de Projeto */
+    .modal-box .tool-field label {
+      color: var(--text-dark);
+    }
+
+    .modal-box .tool-field input,
+    .modal-box .tool-field select,
+    .modal-box .tool-field textarea {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--text-dark);
+    }
+
+    .modal-box .btn-sample-mini {
+      background: #eef6fb;
+      border-color: #bae6fd;
+      color: var(--primary-blue);
+    }
+
+    .modal-box .btn-sample-mini:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    /* ================= 5. SEÇÃO DE PROJETOS SOBREPOSTA ================= */
+    .projects-section {
+      max-width: 1140px;
+      margin: -130px auto 80px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Barra de Filtros e Ordenação */
+    .projects-controls-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      background: #f1f5f9;
+      color: var(--text-dark);
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    .filter-chip.active {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-controls label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sort-select {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #ffffff;
+      outline: none;
+    }
+
+    /* Grade de Cards de Projetos */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(10, 60, 92, 0.14);
+      border-color: var(--primary-blue);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-category-badge {
+      background: #eef6fb;
+      color: var(--primary-blue);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .like-btn {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .like-btn:hover,
+    .like-btn.liked {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .project-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .project-card h3:hover {
+      color: var(--primary-blue);
+    }
+
+    .project-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card-tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .mini-tech {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .card-footer-info {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-author {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .card-author strong {
+      color: var(--text-dark);
+    }
+
+    .card-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-card-detail {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn-card-detail:hover {
+      background: var(--primary-blue-dark);
+    }
+
+    .btn-card-edit {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn-card-del {
+      background: var(--danger-red);
+      color: #ffffff;
+      border: none;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* ================= 7. SEÇÃO COMPLETA DE CONTATO ================= */
+    .full-contact-section {
+      background-color: #f8fafc;
+      padding: 80px 20px;
+      border-top: 1px solid #eaeef2;
+    }
+
+    .full-contact-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .contact-info-panel h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 14px;
+    }
+
+    .contact-info-panel p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .contact-detail-item {
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-dark);
+    }
+
+    .contact-detail-item strong {
+      display: block;
+      color: var(--primary-blue);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .full-contact-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      padding: 34px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--primary-blue);
+    }
+
+    .full-contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .full-contact-form input,
+    .full-contact-form select,
+    .full-contact-form textarea {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: 1px solid transparent;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s;
+      border-radius: 4px;
+    }
+
+    .full-contact-form input:focus,
+    .full-contact-form select:focus,
+    .full-contact-form textarea:focus {
+      border-color: var(--primary-blue);
+      background-color: #ffffff;
+    }
+
+    .full-contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* ================= RODAPÉ ================= */
+    footer {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 12.5px;
+      border-top: 3px solid var(--accent-gold);
+    }
+
+    .footer-admin-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .footer-admin-btn:hover {
+      background: #ffffff;
+      color: var(--primary-blue);
+    }
+
+    /* ================= 8. BOTÃO FLUTUANTE WHATSAPP ================= */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 26px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .whatsapp-tooltip {
+      background: #ffffff;
+      color: #222222;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      border: 1px solid #eeeeee;
+    }
+
+    .whatsapp-icon {
+      width: 52px;
+      height: 52px;
+      background-color: var(--whatsapp-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .whatsapp-float:hover .whatsapp-icon {
+      transform: scale(1.08);
+    }
+
+    /* ================= MODAIS (PROJETO, AUTH USUÁRIO, CRIAR PROJETO, ADMIN) ================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 25, 38, 0.78);
+      z-index: 2500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      max-width: 620px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      border-top: 4px solid var(--primary-blue);
+      border-radius: 4px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #64748b;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: var(--primary-blue);
+    }
+
+    .modal-box h3 {
+      color: var(--primary-blue);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-right: 24px;
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-techs {
+      background: #f3f6f9;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      border-left: 3px solid var(--primary-blue);
+    }
+
+    .demo-console {
+      background: #0d1b2a;
+      color: #e2e8f0;
+      padding: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .demo-console.visible {
+      display: block;
+    }
+
+    .demo-console .prompt-line {
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    .demo-console .ai-output {
+      color: #4ade80;
+      white-space: pre-wrap;
+    }
+
+    /* Abas de Login / Cadastro de Usuário */
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .auth-tab.active {
+      color: var(--primary-blue);
+      border-bottom-color: var(--primary-blue);
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--primary-blue);
+    }
+
+    .error-banner {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-left: 3px solid #dc2626;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ================= PAINEL ADMINISTRATIVO ================= */
+    .admin-dashboard {
+      background: #f8fafc;
+      width: 100%;
+      max-width: 1140px;
+      height: 88vh;
+      max-height: 780px;
+      display: none;
+      flex-direction: column;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .admin-dashboard.active {
+      display: flex;
+    }
+
+    .admin-topbar {
+      background: var(--primary-blue);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--accent-gold);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-topbar-title h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .db-badge {
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-family: monospace;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .admin-tab-btn.active,
+    .admin-tab-btn:hover {
+      background: #ffffff;
+      color: var(--primary-blue);
+    }
+
+    .admin-tab-btn.logout {
+      background: #7f1d1d;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+
+    .admin-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .admin-sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-heading {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+
+    .folder-list {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .folder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-dark);
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .folder-item:hover {
+      background: #f1f5f9;
+    }
+
+    .folder-item.active {
+      background: #e0f2fe;
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
+    .folder-count {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .folder-item.active .folder-count {
+      background: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    .new-folder-box {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .new-folder-box input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .btn-sm-primary {
+      width: 100%;
+      height: 34px;
+      background: var(--primary-blue);
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .admin-content-area {
+      flex: 1;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .admin-panel-view {
+      display: none;
+    }
+
+    .admin-panel-view.active {
+      display: block;
+    }
+
+    .messages-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-select {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    .btn-danger-sm {
+      height: 34px;
+      padding: 0 12px;
+      background: var(--danger-red);
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-neutral-sm {
+      height: 34px;
+      padding: 0 12px;
+      background: #334155;
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .msg-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary-blue);
+      padding: 16px 18px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .msg-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .msg-sender-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .msg-sender-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .msg-meta {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .msg-folder-pill {
+      background: #eef6fb;
+      color: var(--primary-blue);
+      border: 1px solid #bae6fd;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 12px;
+    }
+
+    .msg-subject {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 6px;
+    }
+
+    .msg-text {
+      font-size: 13px;
+      color: #334155;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .msg-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .json-viewer-pre {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 18px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      max-height: 430px;
+      overflow: auto;
+      margin-top: 14px;
+    }
+
+    .settings-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      border-radius: 4px;
+      max-width: 480px;
+    }
+
+    .security-badge-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sec-pill {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+    }
+
+    .audit-table th,
+    .audit-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .audit-table th {
+      background: #f1f5f9;
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
+    /* ================= RESPONSIVIDADE ================= */
+    @media (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+      nav.mobile-open {
+        display: block;
+      }
+      nav ul {
+        flex-direction: column;
+        height: auto;
+      }
+      nav ul li {
+        width: 100%;
+      }
+      nav ul li a {
+        padding: 16px 24px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid,
+      .quick-form,
+      .full-contact-container,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 26px;
+        min-height: 82px;
+      }
+      .hero-counters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .tool-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .whatsapp-tooltip {
+        display: none;
+      }
+      .admin-body {
+        flex-direction: column;
+      }
+      .admin-sidebar {
+        width: 100%;
+        max-height: 180px;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. CABEÇALHO STICKY -->
+  <header>
+    <div class="header-container">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">GEN AI LABS</span>
+          <span class="logo-subtitle">Portfólio &bull; IA Generativa</span>
+        </div>
+      </a>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#inicio" class="nav-link active">Início</a></li>
+          <li><a href="#playground" class="nav-link">Ferramentas IA</a></li>
+          <li><a href="#projetos" class="nav-link">Projetos</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- Botão Lupa de Busca -->
+        <button class="icon-btn" id="toggleSearch" title="Buscar projetos" aria-label="Buscar projetos">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Estado Deslogado: Entrar / Criar Conta -->
+        <button class="btn-header-auth" id="openUserAuthBtn">Entrar / Criar Conta</button>
+
+        <!-- Estado Logado: Nome do Usuário + Novo Projeto -->
+        <div class="user-badge-pill" id="loggedUserPill">
+          <span id="loggedUserNameDisplay">Usuário</span>
+          <button type="button" class="user-logout-mini" id="userLogoutBtn">Sair</button>
+        </div>
+        <button class="btn-header-new-proj" id="openNewProjectBtn">+ Novo Projeto</button>
+
+        <!-- Acesso ao Painel Administrativo -->
+        <button class="admin-trigger-link" id="openAdminHeaderBtn">Área Admin</button>
+
+        <!-- Botão Menu Mobile -->
+        <button class="icon-btn mobile-menu-btn" id="toggleMobileMenu" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Busca Expansível -->
+    <div class="search-bar" id="searchBar">
+      <div class="search-bar-inner">
+        <input type="text" id="searchInput" placeholder="Buscar projeto por título, tecnologia, autor ou categoria...">
+        <button class="btn-dark" id="clearSearchBtn" style="height: 38px; padding: 0 16px;">Limpar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. BANNER HERO INTERATIVO COM TYPEWRITER E CONTADORES -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Curso de Programação com IA Generativa</span>
+      <h1>
+        <span id="typewriterText"></span><span class="typewriter-cursor"></span>
+      </h1>
+      <p class="hero-subtitle">Explore arquiteturas RAG, agentes autônomos e soluções analíticas construídas com LLMs — ou crie sua conta para publicar seus próprios projetos.</p>
+
+      <div class="hero-cta-group">
+        <a href="#projetos" class="btn-hero-primary">Explorar Projetos</a>
+        <a href="#playground" class="btn-hero-secondary">Testar Playground IA</a>
+        <button type="button" class="btn-hero-secondary" id="heroPublishCta">+ Publicar Projeto</button>
+      </div>
+
+      <!-- Contadores Animados em Tempo Real -->
+      <div class="hero-counters">
+        <div class="counter-item">
+          <strong id="counterProjects">0</strong>
+          <span>Projetos Publicados</span>
+        </div>
+        <div class="counter-item">
+          <strong id="counterCreators">0</strong>
+          <span>Criadores Ativos</span>
+        </div>
+        <div class="counter-item">
+          <strong id="counterInteractions">0</strong>
+          <span>Curtidas & Views</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FAIXA AZUL-MARINHO + CAIXA FLUTUANTE CONTATO RÁPIDO + PLAYGROUND IA -->
+  <section class="blue-transition-band">
+    <div class="quick-contact-wrapper">
+      <div class="quick-contact-box">
+        <h2>Contato Rápido!</h2>
+        <form class="quick-form" id="quickContactForm">
+          <input type="text" id="quickNomeInput" placeholder="Nome Completo *" required>
+          <input type="tel" id="quickWhatsInput" placeholder="WhatsApp *" required>
+          <button type="submit" class="btn-dark">Solicitar Contato</button>
+        </form>
+        <div class="form-feedback" id="quickFormFeedback"></div>
+      </div>
+    </div>
+
+    <!-- 4. PLAYGROUND INTERATIVO DE IA NA TELA INICIAL -->
+    <div class="playground-wrapper" id="playground">
+      <div class="playground-card">
+        <div class="playground-header">
+          <div class="playground-title-group">
+            <h3>Laboratório Funcional de IA Generativa</h3>
+            <p>Teste os 3 motores reais em execução: extração contratual via RAG, cálculo de Suitability e triagem de backoffice.</p>
+          </div>
+          <span class="db-badge">Client-Side Engine &bull; SHA-256 Protected</span>
+        </div>
+
+        <div class="playground-presets" id="homeToolTabs">
+          <button type="button" class="preset-btn active" data-tool="contrato">1. Analista Inteligente de Contratos (RAG)</button>
+          <button type="button" class="preset-btn" data-tool="financeiro">2. Copiloto Financeiro & Suitability</button>
+          <button type="button" class="preset-btn" data-tool="triagem">3. Agente de Triagem e Automação</button>
+        </div>
+
+        <div id="homeToolMount"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SEÇÃO DE PROJETOS SOBREPOSTA COM FILTROS, ORDENAÇÃO E CURTIDAS -->
+  <section class="projects-section" id="projetos">
+    <div class="projects-controls-bar">
+      <div class="category-filters" id="categoryFilters">
+        <button type="button" class="filter-chip active" data-cat="Todos">Todos</button>
+        <button type="button" class="filter-chip" data-cat="RAG & Documentos">RAG & Documentos</button>
+        <button type="button" class="filter-chip" data-cat="Dados & Finanças">Dados & Finanças</button>
+        <button type="button" class="filter-chip" data-cat="Agentes & Automação">Agentes & Automação</button>
+        <button type="button" class="filter-chip" data-cat="Meus Projetos">Meus Projetos</button>
+      </div>
+
+      <div class="sort-controls">
+        <label for="sortProjectsSelect">Ordenar:</label>
+        <select id="sortProjectsSelect" class="sort-select">
+          <option value="recent">Mais Recentes</option>
+          <option value="likes">Mais Curtidos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- 6. SEÇÃO SOBRE E ARQUITETURA DE SEGURANÇA -->
+  <section class="full-contact-section" id="sobre" style="background: #ffffff;">
+    <div class="full-contact-container" style="align-items: center;">
+      <div class="contact-info-panel">
+        <h2>Arquitetura Técnica & Segurança de Dados</h2>
+        <p>Desenvolvido durante a especialização em <strong>Programação com Inteligência Artificial Generativa</strong>, este ambiente combina processamento analítico em tempo real com boas práticas de segurança da informação.</p>
+        <div class="security-badge-bar">
+          <span class="sec-pill">SHA-256 + Salt Web Crypto</span>
+          <span class="sec-pill">Proteção Anti-XSS</span>
+          <span class="sec-pill">Rate Limiting Anti-Brute Force</span>
+          <span class="sec-pill">Timeout de Sessão (15 min)</span>
+        </div>
+        <div class="contact-detail-item">
+          <strong>Persistência Estruturada</strong>
+          <span>Todas as mensagens, usuários e projetos são armazenados no modelo <strong>base.json</strong> sem exposição de senhas em texto plano.</span>
+        </div>
+      </div>
+      <div class="full-contact-card" style="border-top-color: var(--accent-gold);">
+        <h3 style="font-size: 16px; color: var(--primary-blue); margin-bottom: 12px;">Capacidades dos 3 Motores Integrados</h3>
+        <ul style="font-size: 13px; color: var(--text-muted); padding-left: 18px; line-height: 1.8;">
+          <li><strong>Analista de Contratos (RAG):</strong> Parser léxico e regex para valores em R$, datas, partes, detecção de riscos jurídicos, Q&A contextual e saída JSON.</li>
+          <li><strong>Copiloto Financeiro & Suitability:</strong> Cálculo real de distribuição patrimonial, comparação com metas de perfil e plano de rebalanceamento comentado.</li>
+          <li><strong>Agente de Triagem Backoffice:</strong> Classificação de urgência/departamento, extração de CPF/CNPJ, e-mail, telefone e abertura direta de ticket.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SEÇÃO COMPLETA DE CONTATO -->
+  <section class="full-contact-section" id="contato">
+    <div class="full-contact-container">
+      <div class="contact-info-panel">
+        <h2>Envie sua Mensagem ou Proposta</h2>
+        <p>Quer desenvolver uma aplicação com IA Generativa, integrar modelos RAG à sua operação ou conversar sobre os projetos do portfólio? Envie sua mensagem abaixo — o registro é gravado diretamente no banco <strong>base.json</strong>.</p>
+        
+        <div class="contact-detail-item">
+          <strong>WhatsApp Direto</strong>
+          <span>(11) 98765-4321</span>
+        </div>
+        <div class="contact-detail-item">
+          <strong>Stack Principal</strong>
+          <span>Python, JavaScript, RAG, Engenharia de Prompts, APIs de LLMs e Power BI</span>
+        </div>
+        <div class="contact-detail-item">
+          <strong>Comunidade de Criadores</strong>
+          <span>Crie sua conta gratuita no topo da página para publicar seus projetos no portfólio.</span>
+        </div>
+      </div>
+
+      <div class="full-contact-card">
+        <form class="full-contact-form" id="fullContactForm">
+          <div class="form-row-2">
+            <input type="text" id="fullNomeInput" placeholder="Nome Completo *" required>
+            <input type="tel" id="fullWhatsInput" placeholder="WhatsApp *" required>
+          </div>
+          <select id="fullAssuntoInput" required>
+            <option value="">Selecione o Assunto *</option>
+            <option value="Projeto de IA Generativa / RAG">Projeto de IA Generativa / RAG</option>
+            <option value="Automação com Agentes IA">Automação com Agentes IA</option>
+            <option value="Consultoria em Dados & Finanças">Consultoria em Dados & Finanças</option>
+            <option value="Parceria ou Oportunidade">Parceria ou Oportunidade</option>
+          </select>
+          <textarea id="fullMensagemInput" placeholder="Escreva sua mensagem detalhada *" required></textarea>
+          <button type="submit" class="btn-dark">Enviar Mensagem</button>
+        </form>
+        <div class="form-feedback" id="fullFormFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>&copy; 2026 GEN AI LABS — Portfólio Colaborativo de Programação com Inteligência Artificial Generativa.</p>
+    <button type="button" class="footer-admin-btn" id="openAdminFooterBtn">Área Admin (base.json)</button>
+  </footer>
+
+  <!-- 8. BOTÃO FLUTUANTE WHATSAPP NA LATERAL DIREITA -->
+  <a href="https://wa.me/5511987654321?text=Olá!%20Vi%20o%20portfólio%20GEN%20AI%20LABS%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+    <div class="whatsapp-tooltip">Fale conosco no WhatsApp</div>
+    <div class="whatsapp-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+  <!-- MODAL 1: DETALHES DO PROJETO E FERRAMENTA FUNCIONAL -->
+  <div class="modal-overlay" id="projectDetailModal">
+    <div class="modal-box" style="max-width: 780px;">
+      <button type="button" class="modal-close" id="closeDetailModal">&times;</button>
+      <div style="margin-bottom: 8px;">
+        <span class="card-category-badge" id="detailModalCategory">Categoria</span>
+      </div>
+      <h3 id="detailModalTitle">Título do Projeto</h3>
+      <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;" id="detailModalMeta">Autor &bull; Visualizações</p>
+      <p id="detailModalDesc">Descrição completa do projeto.</p>
+      <div class="modal-techs" id="detailModalTech"></div>
+
+      <!-- Área Interativa Funcional dentro do Modal -->
+      <div id="modalInteractiveToolArea" style="margin-bottom: 16px;"></div>
+
+      <div class="demo-console" id="detailDemoConsole">
+        <div class="prompt-line" id="detailDemoPrompt"></div>
+        <div class="ai-output" id="detailDemoOutput"></div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn-dark" id="detailRunSimBtn">Simular Execução IA</button>
+        <a href="#contato" class="btn-dark" style="background: var(--primary-blue);" id="detailContactLink">Falar com Criador</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CADASTRO E LOGIN DE NOVOS USUÁRIOS -->
+  <div class="modal-overlay" id="userAuthModal">
+    <div class="modal-box" style="max-width: 440px;">
+      <button type="button" class="modal-close" id="closeUserAuthModal">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-view="loginView">Entrar</button>
+        <button type="button" class="auth-tab" data-auth-view="registerView">Criar Conta</button>
+      </div>
+
+      <div class="error-banner" id="userAuthError"></div>
+
+      <!-- Formulário Login Usuário -->
+      <form id="userLoginForm">
+        <div class="form-field">
+          <label for="loginUserEmail">E-mail</label>
+          <input type="email" id="loginUserEmail" placeholder="seuemail@exemplo.com" required>
+        </div>
+        <div class="form-field">
+          <label for="loginUserPass">Senha</label>
+          <input type="password" id="loginUserPass" placeholder="Sua senha" required>
+        </div>
+        <button type="submit" class="btn-dark" style="width: 100%;">Acessar Minha Conta</button>
+      </form>
+
+      <!-- Formulário Cadastro Novo Usuário -->
+      <form id="userRegisterForm" style="display: none;">
+        <div class="form-field">
+          <label for="regUserName">Nome Completo *</label>
+          <input type="text" id="regUserName" placeholder="Ex: Ana Paula Silva" required>
+        </div>
+        <div class="form-field">
+          <label for="regUserEmail">E-mail *</label>
+          <input type="email" id="regUserEmail" placeholder="ana@exemplo.com" required>
+        </div>
+        <div class="form-field">
+          <label for="regUserRole">Área / Especialidade *</label>
+          <input type="text" id="regUserRole" placeholder="Ex: Dev Python & IA Generativa" required>
+        </div>
+        <div class="form-field">
+          <label for="regUserPass">Criar Senha *</label>
+          <input type="password" id="regUserPass" minlength="4" placeholder="Mínimo 4 caracteres" required>
+        </div>
+        <button type="submit" class="btn-dark" style="width: 100%; background: var(--primary-blue);">Criar Conta e Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CRIAR / EDITAR PROJETO (USUÁRIO LOGADO) -->
+  <div class="modal-overlay" id="projectEditorModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeProjectEditorModal">&times;</button>
+      <h3 id="editorModalHeading">Publicar Novo Projeto</h3>
+      <p>Preencha os dados técnicos do seu projeto de IA Generativa para exibi-lo no portfólio.</p>
+
+      <form id="projectEditorForm">
+        <input type="hidden" id="editProjectId">
+        <div class="form-field">
+          <label for="projTitleInput">Título do Projeto *</label>
+          <input type="text" id="projTitleInput" placeholder="Ex: Gerador Automático de Pareceres de Crédito" required>
+        </div>
+        <div class="form-field">
+          <label for="projCategoryInput">Categoria *</label>
+          <select id="projCategoryInput" required>
+            <option value="RAG & Documentos">RAG & Documentos</option>
+            <option value="Dados & Finanças">Dados & Finanças</option>
+            <option value="Agentes & Automação">Agentes & Automação</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="projSummaryInput">Resumo Curto (exibido no card) *</label>
+          <input type="text" id="projSummaryInput" maxlength="160" placeholder="Breve descrição objetiva da solução..." required>
+        </div>
+        <div class="form-field">
+          <label for="projDescInput">Descrição Completa e Arquitetura *</label>
+          <textarea id="projDescInput" rows="3" placeholder="Explique o problema resolvido, arquitetura e resultados..." required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="projTechInput">Tecnologias Utilizadas (separadas por vírgula) *</label>
+          <input type="text" id="projTechInput" placeholder="Python, LangChain, Gemini API, FAISS" required>
+        </div>
+        <div class="form-field">
+          <label for="projPromptInput">Exemplo de Prompt / Saída para Simulação</label>
+          <input type="text" id="projPromptInput" placeholder="Ex: > Analisar risco operacional do cliente X">
+        </div>
+        <button type="submit" class="btn-dark" style="width: 100%; background: var(--primary-blue);">Salvar Projeto no Portfólio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PAINEL ADMINISTRATIVO (LOGIN + GESTÃO DE MENSAGENS + BASE.JSON) -->
+  <div class="modal-overlay" id="adminOverlay">
+    <!-- Login Admin -->
+    <div class="modal-box" id="adminLoginBox" style="max-width: 400px;">
+      <button type="button" class="modal-close" id="closeAdminLoginBtn">&times;</button>
+      <h3>Acesso Administrativo</h3>
+      <p>Entre com usuário e senha para gerenciar as mensagens gravadas em <strong>base.json</strong>.</p>
+      <div class="error-banner" id="adminLoginError"></div>
+      <form id="adminLoginForm">
+        <div class="form-field">
+          <label for="adminUserInput">Usuário</label>
+          <input type="text" id="adminUserInput" placeholder="admin" required>
+        </div>
+        <div class="form-field">
+          <label for="adminPassInput">Senha</label>
+          <input type="password" id="adminPassInput" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-dark" style="width: 100%;">Entrar no Painel</button>
+      </form>
+    </div>
+
+    <!-- Dashboard Admin Completo -->
+    <div class="admin-dashboard" id="adminDashboard">
+      <div class="admin-topbar">
+        <div class="admin-topbar-title">
+          <h3>Painel Administrativo — Gestão de Contatos</h3>
+          <span class="db-badge">DB: base.json</span>
+        </div>
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="tabMensagens">Mensagens</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="tabBaseJson">Banco base.json</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="tabAuditoria">Segurança & Auditoria</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="tabSenha">Trocar Senha</button>
+          <button type="button" class="admin-tab-btn logout" id="adminLogoutBtn">Sair</button>
+        </div>
+      </div>
+
+      <div class="admin-body">
+        <aside class="admin-sidebar">
+          <div class="sidebar-heading">Pastas de Organização</div>
+          <ul class="folder-list" id="adminFolderList"></ul>
+
+          <div class="new-folder-box">
+            <div class="sidebar-heading" style="padding: 0;">Nova Pasta</div>
+            <input type="text" id="newFolderNameInput" placeholder="Ex: Clientes VIP">
+            <button type="button" class="btn-sm-primary" id="createFolderBtn">+ Criar Pasta</button>
+          </div>
+        </aside>
+
+        <main class="admin-content-area">
+          <!-- Aba 1: Gestão de Mensagens -->
+          <div class="admin-panel-view active" id="tabMensagens">
+            <div class="messages-toolbar">
+              <div class="toolbar-left">
+                <label style="font-size: 12px; font-weight: 600;">
+                  <input type="checkbox" id="selectAllMsgsCheckbox"> Selecionar todas
+                </label>
+                <span id="currentFolderTitle" style="font-size: 13px; font-weight: 700; color: var(--primary-blue); margin-left: 8px;">Pasta: Todas</span>
+              </div>
+              <div class="toolbar-right">
+                <select id="bulkMoveFolderSelect" class="toolbar-select">
+                  <option value="">Mover selecionadas para...</option>
+                </select>
+                <button type="button" class="btn-neutral-sm" id="bulkMoveBtn">Mover</button>
+                <button type="button" class="btn-danger-sm" id="bulkDeleteBtn">Apagar Selecionadas</button>
+              </div>
+            </div>
+            <div id="adminMessagesList"></div>
+          </div>
+
+          <!-- Aba 2: Banco base.json -->
+          <div class="admin-panel-view" id="tabBaseJson">
+            <div class="messages-toolbar">
+              <div class="toolbar-left">
+                <strong style="font-size: 13px; color: var(--primary-blue);">Conteúdo em Tempo Real (base.json)</strong>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-sm-primary" style="width: auto; padding: 0 14px;" id="exportJsonBtn">Baixar base.json</button>
+                <label class="btn-neutral-sm" style="display: inline-flex; align-items: center; cursor: pointer;">
+                  Importar base.json
+                  <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;">
+                </label>
+              </div>
+            </div>
+            <pre class="json-viewer-pre" id="jsonViewerPre"></pre>
+          </div>
+
+          <!-- Aba 3: Segurança & Auditoria -->
+          <div class="admin-panel-view" id="tabAuditoria">
+            <div class="messages-toolbar">
+              <div class="toolbar-left">
+                <strong style="font-size: 13px; color: var(--primary-blue);">Log de Auditoria e Segurança (Web Crypto SHA-256 + Rate Limit)</strong>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-neutral-sm" id="clearAuditLogsBtn">Limpar Logs Antigos</button>
+              </div>
+            </div>
+            <div class="security-badge-bar">
+              <span class="sec-pill">Senhas Hasheadas: SHA-256 + Salt 128-bit</span>
+              <span class="sec-pill">Bloqueio Brute Force: 5 tentativas / 60s</span>
+              <span class="sec-pill">Inatividade Admin: 15 min</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Data / Hora</th>
+                    <th>Evento</th>
+                    <th>Identificador</th>
+                    <th>Detalhes</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Aba 4: Trocar Senha do Admin -->
+          <div class="admin-panel-view" id="tabSenha">
+            <div class="settings-card">
+              <h4>Alterar Senha do Administrador</h4>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">A nova senha será criptografada com <strong>SHA-256 + Salt único</strong> antes de ser gravada em <strong>base.json</strong> (mínimo 6 caracteres).</p>
+              <div class="error-banner" id="changePassError"></div>
+              <div class="form-feedback" id="changePassSuccess" style="margin-bottom: 14px;"></div>
+              <form id="changePasswordForm">
+                <div class="form-field">
+                  <label for="currentPassInput">Senha Atual</label>
+                  <input type="password" id="currentPassInput" required>
+                </div>
+                <div class="form-field">
+                  <label for="newPassInput">Nova Senha (mín. 6 caracteres)</label>
+                  <input type="password" id="newPassInput" minlength="6" required>
+                </div>
+                <div class="form-field">
+                  <label for="confirmNewPassInput">Confirmar Nova Senha</label>
+                  <input type="password" id="confirmNewPassInput" minlength="6" required>
+                </div>
+                <button type="submit" class="btn-dark">Salvar Nova Senha Criptografada</button>
+              </form>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT EMBUTIDO ================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const DB_KEY = 'gen_ai_labs_base_json_v2';
+      const SESSION_USER_KEY = 'gen_ai_labs_logged_user_v2';
+      const RATE_LIMIT_KEY = 'gen_ai_labs_rate_limit_v2';
+      const ADMIN_TIMEOUT_MS = 15 * 60 * 1000; // 15 minutos
+
+      // =====================================================================
+      // 0. CAMADA DE CRIPTOGRAFIA (WEB CRYPTO SHA-256 + SALT) & SEGURANÇA
+      // =====================================================================
+      function generateSalt(bytes = 16) {
+        const arr = new Uint8Array(bytes);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(arr);
+        } else {
+          for (let i = 0; i < bytes; i++) arr[i] = Math.floor(Math.random() * 256);
+        }
+        return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function hashPasswordSHA256(password, salt) {
+        const text = `${salt}:${password}`;
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder().encode(text);
+          const buf = await window.crypto.subtle.digest('SHA-256', enc);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback determinístico caso ambiente não exponha subtle
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Rate Limiting Anti-Brute Force (5 tentativas / bloqueio 60s)
+      function getRateLimitState(scope) {
+        try {
+          const raw = localStorage.getItem(RATE_LIMIT_KEY);
+          const all = raw ? JSON.parse(raw) : {};
+          return all[scope] || { attempts: 0, lockedUntil: 0 };
+        } catch (e) {
+          return { attempts: 0, lockedUntil: 0 };
+        }
+      }
+
+      function setRateLimitState(scope, state) {
+        try {
+          const raw = localStorage.getItem(RATE_LIMIT_KEY);
+          const all = raw ? JSON.parse(raw) : {};
+          all[scope] = state;
+          localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(all));
+        } catch (e) {}
+      }
+
+      function checkLockout(scope) {
+        const st = getRateLimitState(scope);
+        const now = Date.now();
+        if (st.lockedUntil && st.lockedUntil > now) {
+          return Math.ceil((st.lockedUntil - now) / 1000);
+        }
+        if (st.lockedUntil && st.lockedUntil <= now) {
+          setRateLimitState(scope, { attempts: 0, lockedUntil: 0 });
+        }
+        return 0;
+      }
+
+      function recordFailedAttempt(scope, identifier) {
+        const st = getRateLimitState(scope);
+        const nextAttempts = (st.attempts || 0) + 1;
+        if (nextAttempts >= 5) {
+          const lockedUntil = Date.now() + 60000;
+          setRateLimitState(scope, { attempts: 5, lockedUntil });
+          addAuditLog('BLOQUEIO_BRUTE_FORCE', identifier, `5 tentativas falhas em [${scope}]. Bloqueado por 60s.`);
+          return 60;
+        }
+        setRateLimitState(scope, { attempts: nextAttempts, lockedUntil: 0 });
+        addAuditLog('FALHA_LOGIN', identifier, `Tentativa ${nextAttempts}/5 falhou em [${scope}].`);
+        return 0;
+      }
+
+      function resetFailedAttempts(scope) {
+        setRateLimitState(scope, { attempts: 0, lockedUntil: 0 });
+      }
+
+      // Inicialização do banco base.json com senhas criptografadas (SHA-256 + Salt)
+      async function buildInitialBaseJson() {
+        const adminSalt = generateSalt();
+        const adminHash = await hashPasswordSHA256('timao2715', adminSalt);
+        const userSalt = generateSalt();
+        const userHash = await hashPasswordSHA256('123456', userSalt);
+
+        return {
+          database: "base.json",
+          securityPolicy: {
+            hashAlgorithm: "SHA-256 + 128-bit Salt",
+            plainTextPasswordsStored: false,
+            bruteForceMaxAttempts: 5,
+            bruteForceLockSeconds: 60,
+            adminIdleTimeoutMinutes: 15
+          },
+          admin: {
+            username: "admin",
+            salt: adminSalt,
+            passwordHash: adminHash,
+            updatedAt: new Date().toISOString()
+          },
+          users: [
+            {
+              id: "usr-01",
+              name: "Jefferson Brito",
+              email: "jefferson@genailabs.com.br",
+              role: "Especialista em Finanças & IA Generativa",
+              salt: userSalt,
+              passwordHash: userHash,
+              createdAt: new Date().toISOString()
+            }
+          ],
+          folders: [
+            "Caixa de Entrada",
+            "Leads / Projetos",
+            "Parcerias",
+            "Tickets IA Triagem",
+            "Arquivados"
+          ],
+          messages: [
+            {
+              id: "msg-01",
+              nome: "Mariana Costa",
+              whatsapp: "(11) 99812-3456",
+              assunto: "Projeto de IA Generativa / RAG",
+              mensagem: "Olá! Gostaria de conhecer melhor o Analista de Contratos com RAG para nossa equipe jurídica.",
+              origem: "Formulário Completo",
+              pasta: "Leads / Projetos",
+              dataEnvio: new Date().toLocaleString('pt-BR')
+            }
+          ],
+          projects: [
+            {
+              id: "proj-01",
+              toolKey: "contrato",
+              title: "Analista Inteligente de Contratos (RAG)",
+              category: "RAG & Documentos",
+              summary: "Extração real de partes, valores em R$, prazos, alertas de risco jurídico, Q&A contextual e saída estruturada em JSON.",
+              description: "Sistema baseado em Retrieval-Augmented Generation (RAG) e análise léxica que processa minutas contratuais, identifica cláusulas críticas (multa rescisória, foro, renovação automática e garantias), responde perguntas sobre o texto e estrutura tudo em JSON auditável.",
+              techs: ["Python", "LangChain", "Gemini API", "FAISS", "Regex/NLP"],
+              authorId: "usr-01",
+              authorName: "Jefferson Brito",
+              likes: 24,
+              views: 186,
+              createdAt: Date.now() - 300000
+            },
+            {
+              id: "proj-02",
+              toolKey: "financeiro",
+              title: "Copiloto Financeiro e Suitability",
+              category: "Dados & Finanças",
+              summary: "Cálculo real de alocação patrimonial (Renda Fixa, FIIs, Ações), detecção de desvios de perfil e plano de rebalanceamento.",
+              description: "Motor analítico de Suitability que calcula os percentuais reais de uma carteira de investimentos, compara com a alocação alvo dos perfis Conservador, Moderado ou Arrojado, aponta riscos e gera recomendações práticas e texto explicativo para o cliente.",
+              techs: ["Python", "Pandas", "Prompt Engineering", "Power BI"],
+              authorId: "usr-01",
+              authorName: "Jefferson Brito",
+              likes: 19,
+              views: 142,
+              createdAt: Date.now() - 200000
+            },
+            {
+              id: "proj-03",
+              toolKey: "triagem",
+              title: "Agente de Triagem e Automação Backoffice",
+              category: "Agentes & Automação",
+              summary: "Classificação de sentimento/urgência e departamento, extração de CPF/CNPJ, e-mail, telefone e abertura de ticket no banco.",
+              description: "Agente inteligente de backoffice que analisa e-mails e solicitações operacionais, detecta urgência, classifica o departamento responsável, extrai entidades estruturadas e permite registrar o ticket diretamente no painel administrativo.",
+              techs: ["JavaScript", "Node.js", "Python", "REST APIs", "JSON Schema"],
+              authorId: "usr-01",
+              authorName: "Jefferson Brito",
+              likes: 27,
+              views: 210,
+              createdAt: Date.now() - 100000
+            }
+          ],
+          auditLogs: [
+            {
+              id: "aud-01",
+              timestamp: new Date().toLocaleString('pt-BR'),
+              event: "SISTEMA_INICIALIZADO",
+              identifier: "system",
+              details: "Banco base.json criado com credenciais criptografadas via SHA-256 + Salt."
+            }
+          ]
+        };
+      }
+
+      async function ensureDBInitialized() {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) {
+          const fresh = await buildInitialBaseJson();
+          localStorage.setItem(DB_KEY, JSON.stringify(fresh, null, 2));
+          return fresh;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed.admin || !parsed.admin.passwordHash) {
+            const fresh = await buildInitialBaseJson();
+            localStorage.setItem(DB_KEY, JSON.stringify(fresh, null, 2));
+            return fresh;
+          }
+          return parsed;
+        } catch (e) {
+          const fresh = await buildInitialBaseJson();
+          localStorage.setItem(DB_KEY, JSON.stringify(fresh, null, 2));
+          return fresh;
+        }
+      }
+
+      function getDB() {
+        try {
+          return JSON.parse(localStorage.getItem(DB_KEY));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveDB(dbObj) {
+        // Garante que nenhuma senha em texto plano seja persistida
+        if (dbObj.admin && dbObj.admin.password) delete dbObj.admin.password;
+        if (Array.isArray(dbObj.users)) {
+          dbObj.users.forEach(u => { if (u.password) delete u.password; });
+        }
+        localStorage.setItem(DB_KEY, JSON.stringify(dbObj, null, 2));
+        updateHeroCounters();
+        renderJsonViewer();
+      }
+
+      function addAuditLog(event, identifier, details) {
+        const current = getDB();
+        if (!current) return;
+        if (!Array.isArray(current.auditLogs)) current.auditLogs = [];
+        current.auditLogs.unshift({
+          id: 'aud-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          timestamp: new Date().toLocaleString('pt-BR'),
+          event,
+          identifier,
+          details
+        });
+        if (current.auditLogs.length > 100) current.auditLogs.length = 100;
+        saveDB(current);
+        renderAuditLogs();
+      }
+
+      let db = await ensureDBInitialized();
+      let activeCategory = 'Todos';
+      let currentSort = 'recent';
+      let searchQuery = '';
+      let isAdminAuth = false;
+      let adminSelectedFolder = 'Todas';
+      let adminIdleTimer = null;
+
+      function getLoggedUser() {
+        try {
+          const raw = localStorage.getItem(SESSION_USER_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setLoggedUser(userObj) {
+        if (userObj) {
+          localStorage.setItem(SESSION_USER_KEY, JSON.stringify(userObj));
+        } else {
+          localStorage.removeItem(SESSION_USER_KEY);
+        }
+        syncUserHeaderUI();
+        renderProjectsGrid();
+      }
+
+      // =====================================================================
+      // 1. MOTORES DE IA 100% FUNCIONAIS (CONTRATOS, SUITABILITY, TRIAGEM)
+      // =====================================================================
+      const SAMPLE_CONTRACTS = {
+        leasing: `CONTRATO DE ARRENDAMENTO MERCANTIL (LEASING) Nº 2026/0894\nCONTRATANTE: Alfa Logística e Transportes Ltda, inscrita no CNPJ nº 12.345.678/0001-99.\nCONTRATADA: Banco Horizonte S.A., instituição financeira com sede em São Paulo/SP.\nOBJETO: Arrendamento de 03 (três) caminhões pesados pelo prazo de 36 meses, iniciando em 15/01/2026 e término em 15/01/2029.\nVALOR E PAGAMENTO: O valor total da operação é de R$ 1.260.000,00, dividido em 36 parcelas mensais de R$ 35.000,00.\nGARANTIAS: Alienação fiduciária dos bens arrendados e aval solidário dos sócios.\nRESCISÃO E MULTA: Em caso de rescisão antecipada pela CONTRATANTE, incidirá multa rescisória de 20% sobre o saldo devedor vincendo, além de renovação automática caso não haja notificação prévia de 60 dias.\nFORO: Fica eleito o Foro da Comarca de São Paulo/SP para dirimir quaisquer controvérsias.`,
+        saas: `CONTRATO DE LICENCIAMENTO DE SOFTWARE E IA Nº 441/2026\nCONTRATANTE: Beta Varejo Digital S.A. (CNPJ 98.765.432/0001-10).\nCONTRATADA: GenAI Solutions Tecnologia Ltda.\nVIGÊNCIA: 12 meses contados de 01/03/2026, com renovação automática por iguais períodos.\nREMUNERAÇÃO: Mensalidade fixa de R$ 18.500,00 e taxa de implantação única de R$ 25.000,00.\nPENALIDADES: O atraso superior a 10 dias acarretará multa moratória de 2% e juros de 1% ao mês. Rescisão imotivada exige aviso prévio de 30 dias e multa compensatória de 3 mensalidades.\nFORO: Comarca de Barueri/SP.`
+      };
+
+      const SAMPLE_EMAILS = {
+        fraude: `De: carlos.mendes@empresa-cliente.com.br\nTelefone: (11) 99432-8810 | CPF: 345.678.912-00\nAssunto: URGENTE - Movimentação não reconhecida e suspeita de fraude!\n\nBom dia, acabei de identificar duas transferências via PIX que não autorizei na minha conta corporativa no valor de R$ 48.900,00 e R$ 12.500,00 há 15 minutos! Preciso do bloqueio imediato das credenciais e estorno urgente antes que o saldo seja zerado.`,
+        contrato: `De: juridico@construtorasul.com.br\nContato: (41) 98877-1122 | CNPJ: 45.123.987/0001-55\nAssunto: Solicitação de aditivo contratual e reembolso de tarifa\n\nPrezados, solicitamos a revisão da cláusula de garantia do contrato CTR-908 e o reembolso da tarifa cobrada em duplicidade no valor de R$ 3.450,00 referente ao boleto pago em 10/11/2026. Aguardamos retorno formal.`,
+        duvida: `De: fernanda.lima@gmail.com\nWhatsApp: (21) 97654-3210\nAssunto: Dúvida sobre informe de rendimentos e limite diário\n\nOlá equipe, tudo bem? Gostaria de saber onde consigo baixar o informe de rendimentos consolidado de 2026 no portal e como faço para aumentar meu limite diário de transferência de R$ 5.000,00 para R$ 15.000,00. Obrigada!`
+      };
+
+      function analyzeContractReal(contractText, question) {
+        const cleanText = contractText.trim();
+        if (!cleanText) return 'Por favor, cole o texto de um contrato ou clique em "Carregar Contrato Exemplo".';
+
+        // Extração real via Regex
+        const moneyMatches = cleanText.match(/R\$\s?[\d.,]+/gi) || [];
+        const dateMatches = cleanText.match(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b|\b\d+\s*(?:meses|dias|anos)\b/gi) || [];
+        const cnpjCpfMatches = cleanText.match(/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g) || [];
+
+        const parties = [];
+        const contratanteMatch = cleanText.match(/CONTRATANTE:\s*([^\n.;]+)/i);
+        const contratadaMatch = cleanText.match(/CONTRATADA:\s*([^\n.;]+)/i);
+        if (contratanteMatch) parties.push(`Contratante: ${contratanteMatch[1].trim()}`);
+        if (contratadaMatch) parties.push(`Contratada: ${contratadaMatch[1].trim()}`);
+        if (parties.length === 0) parties.push('Partes não rotuladas explicitamente (verificar cabeçalho)');
+
+        // Detecção real de riscos jurídicos
+        const risks = [];
+        const lower = cleanText.toLowerCase();
+        if (lower.includes('multa')) {
+          const multaSnippet = cleanText.match(/[^.]*multa[^.]*\./i);
+          risks.push(`ALTO - Cláusula de Multa identificada: "${multaSnippet ? multaSnippet[0].trim() : 'Previsão de penalidade pecuniária'}"`);
+        }
+        if (lower.includes('renovação automática') || lower.includes('renovacao automatica')) {
+          risks.push('MÉDIO - Renovação Automática: Exige controle de calendário para aviso prévio de cancelamento.');
+        }
+        if (lower.includes('alienação fiduciária') || lower.includes('aval') || lower.includes('garantia')) {
+          risks.push('ALTO - Garantias Reais / Aval Solidário: Comprometimento patrimonial direto dos bens/sócios.');
+        }
+        if (lower.includes('foro')) {
+          const foroSnippet = cleanText.match(/[^.]*foro[^.]*\./i);
+          risks.push(`BAIXO/INFO - Eleição de Foro: "${foroSnippet ? foroSnippet[0].trim() : 'Foro específico definido'}"`);
+        }
+        if (risks.length === 0) {
+          risks.push('Nenhuma cláusula crítica de multa, foro ou renovação automática detectada no trecho.');
+        }
+
+        // Q&A Contextual baseado em interseção de termos com as sentenças do contrato
+        const sentences = cleanText.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+        let qaAnswer = 'Nenhuma pergunta específica informada.';
+        if (question && question.trim()) {
+          const qWords = question.toLowerCase()
+            .replace(/[^\w\sáéíóúâêôãõç]/gi, '')
+            .split(/\s+/)
+            .filter(w => w.length > 3 && !['qual', 'quais', 'sobre', 'como', 'para', 'este', 'esse', 'contrato'].includes(w));
+
+          let bestSentence = '';
+          let bestScore = 0;
+          sentences.forEach(sent => {
+            const sLower = sent.toLowerCase();
+            let score = 0;
+            qWords.forEach(w => { if (sLower.includes(w)) score++; });
+            if (score > bestScore) {
+              bestScore = score;
+              bestSentence = sent;
+            }
+          });
+
+          qaAnswer = bestScore > 0
+            ? `Trecho localizado (relevância ${bestScore} termo(s)): "${bestSentence}"`
+            : `Não foi encontrada menção direta aos termos da pergunta no texto fornecido. Verifique os valores e prazos extraídos acima.`;
+        }
+
+        const structuredJson = {
+          partes: parties,
+          documentos_fiscais: [...new Set(cnpjCpfMatches)],
+          valores_monetarios: [...new Set(moneyMatches)],
+          prazos_e_datas: [...new Set(dateMatches)],
+          total_alertas_risco: risks.length
+        };
+
+        return `[RELATÓRIO DO ANALISTA INTELIGENTE DE CONTRATOS - RAG]\n` +
+               `================================================================\n` +
+               `1. RESPOSTA À PERGUNTA:\n   ${qaAnswer}\n\n` +
+               `2. ALERTAS DE RISCO DETECTADOS (${risks.length}):\n   - ${risks.join('\n   - ')}\n\n` +
+               `3. EXTRAÇÃO ESTRUTURADA (JSON):\n${JSON.stringify(structuredJson, null, 2)}`;
+      }
+
+      function analyzeSuitabilityReal(profile, rfVal, fiiVal, acoesVal) {
+        const rf = Math.max(0, Number(rfVal) || 0);
+        const fii = Math.max(0, Number(fiiVal) || 0);
+        const acoes = Math.max(0, Number(acoesVal) || 0);
+        const total = rf + fii + acoes;
+
+        if (total <= 0) {
+          return 'Informe valores maiores que R$ 0,00 em pelo menos uma classe de ativos para calcular o Suitability.';
+        }
+
+        const pctRF = +((rf / total) * 100).toFixed(1);
+        const pctFII = +((fii / total) * 100).toFixed(1);
+        const pctAcoes = +((acoes / total) * 100).toFixed(1);
+
+        const targets = {
+          Conservador: { rf: 80, fii: 15, acoes: 5, desc: 'prioriza preservação de capital, alta liquidez e baixa volatilidade' },
+          Moderado: { rf: 55, fii: 25, acoes: 20, desc: 'busca equilíbrio entre segurança em renda fixa e geração de renda/crescimento' },
+          Arrojado: { rf: 25, fii: 30, acoes: 45, desc: 'tolera maior volatilidade visando maximização de retorno no longo prazo' }
+        };
+
+        const target = targets[profile] || targets.Moderado;
+        const diffRF = +(pctRF - target.rf).toFixed(1);
+        const diffFII = +(pctFII - target.fii).toFixed(1);
+        const diffAcoes = +(pctAcoes - target.acoes).toFixed(1);
+
+        const maxDeviation = Math.max(Math.abs(diffRF), Math.abs(diffFII), Math.abs(diffAcoes));
+        const status = maxDeviation <= 5
+          ? 'ENQUADRADO (Carteira aderente ao perfil)'
+          : 'DESENQUADRADO (Requer rebalanceamento)';
+
+        const formatBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        const recs = [];
+        if (Math.abs(diffRF) > 3) {
+          const deltaBRL = Math.abs((target.rf / 100) * total - rf);
+          recs.push(diffRF > 0
+            ? `• Renda Fixa: Reduzir ${Math.abs(diffRF)}% (${formatBRL(deltaBRL)}) — excesso de exposição conservadora.`
+            : `• Renda Fixa: Aportar ${Math.abs(diffRF)}% (${formatBRL(deltaBRL)}) em Tesouro Selic / CDBs liquidez diária.`);
+        }
+        if (Math.abs(diffFII) > 3) {
+          const deltaBRL = Math.abs((target.fii / 100) * total - fii);
+          recs.push(diffFII > 0
+            ? `• FIIs: Reduzir ${Math.abs(diffFII)}% (${formatBRL(deltaBRL)}) para conter concentração imobiliária.`
+            : `• FIIs: Aportar ${Math.abs(diffFII)}% (${formatBRL(deltaBRL)}) em FIIs de tijolo e papel diversificados.`);
+        }
+        if (Math.abs(diffAcoes) > 3) {
+          const deltaBRL = Math.abs((target.acoes / 100) * total - acoes);
+          recs.push(diffAcoes > 0
+            ? `• Ações: Reduzir ${Math.abs(diffAcoes)}% (${formatBRL(deltaBRL)}) — risco acima do limite para o perfil ${profile}.`
+            : `• Ações: Aportar ${Math.abs(diffAcoes)}% (${formatBRL(deltaBRL)}) em ações pagadoras de dividendos / ETFs.`);
+        }
+        if (recs.length === 0) {
+          recs.push('• Manter a alocação atual e realizar apenas reinvestimento proporcional dos proventos.');
+        }
+
+        const clientExplanation = `Prezado(a) cliente, sua carteira totaliza ${formatBRL(total)} e está configurada para o perfil ${profile} (que ${target.desc}). ` +
+          (maxDeviation <= 5
+            ? `Atualmente seus percentuais estão bem alinhados às metas recomendadas.`
+            : `Identificamos um desvio máximo de ${maxDeviation} p.p. em relação à alocação ideal (${target.rf}% RF / ${target.fii}% FIIs / ${target.acoes}% Ações), sugerindo os ajustes acima para otimizar sua relação risco-retorno.`);
+
+        return `[COPILOTO FINANCEIRO & SUITABILITY - DIAGNÓSTICO REAL]\n` +
+               `================================================================\n` +
+               `Patrimônio Total: ${formatBRL(total)} | Perfil: ${profile.toUpperCase()}\n` +
+               `Status CVM/Suitability: ${status}\n\n` +
+               `1. COMPOSIÇÃO ATUAL vs. META IDEAL:\n` +
+               `   • Renda Fixa : ${pctRF}% (${formatBRL(rf)})  | Meta: ${target.rf}% (Desvio: ${diffRF > 0 ? '+' : ''}${diffRF}%)\n` +
+               `   • FIIs       : ${pctFII}% (${formatBRL(fii)})  | Meta: ${target.fii}% (Desvio: ${diffFII > 0 ? '+' : ''}${diffFII}%)\n` +
+               `   • Ações      : ${pctAcoes}% (${formatBRL(acoes)})  | Meta: ${target.acoes}% (Desvio: ${diffAcoes > 0 ? '+' : ''}${diffAcoes}%)\n\n` +
+               `2. PLANO DE REBALANCEAMENTO SUGERIDO:\n   ${recs.join('\n   ')}\n\n` +
+               `3. TEXTO EXPLICATIVO PARA ENVIO AO CLIENTE:\n   "${clientExplanation}"`;
+      }
+
+      function analyzeTriagemReal(rawText) {
+        const text = rawText.trim();
+        if (!text) return null;
+
+        const lower = text.toLowerCase();
+
+        // Entidades via Regex
+        const emails = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+        const phones = text.match(/(?:\+55\s?)?(?:\(?\d{2}\)?\s?)?\d{4,5}-\d{4}/g) || [];
+        const docs = text.match(/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g) || [];
+        const values = text.match(/R\$\s?[\d.,]+/gi) || [];
+
+        // Sentimento e Urgência
+        let urgencia = 'NORMAL (SLA 24h)';
+        let sentimento = 'Neutro / Informativo';
+        if (/fraude|bloqueio|não autorizei|nao autorizei|urgente|invasão|roubo|zerado/i.test(lower)) {
+          urgencia = 'CRÍTICA / IMEDIATA (SLA 15 min)';
+          sentimento = 'Alerta Crítico / Insatisfação Severa';
+        } else if (/reembolso|duplicidade|atraso|reclamação|cancelamento|multa/i.test(lower)) {
+          urgencia = 'ALTA (SLA 4h)';
+          sentimento = 'Preocupação / Cobrança Formal';
+        } else if (/obrigad|bom dia|tudo bem|dúvida|duvida|gostaria/i.test(lower)) {
+          urgencia = 'BAIXA / ROTINA (SLA 24h)';
+          sentimento = 'Positivo / Colaborativo';
+        }
+
+        // Classificação de Departamento
+        let departamento = 'Atendimento Geral';
+        if (/fraude|pix|não autorizei|bloqueio|invasão|segurança/i.test(lower)) {
+          departamento = 'Risco & Prevenção a Fraudes';
+        } else if (/contrato|cláusula|aditivo|jurídico|garantia|foro/i.test(lower)) {
+          departamento = 'Formalização & Contratos';
+        } else if (/reembolso|tarifa|boleto|estorno|transferência|limite|rendimentos/i.test(lower)) {
+          departamento = 'Financeiro & Operações';
+        }
+
+        // Rascunho de resposta automática
+        let draftReply = '';
+        if (departamento === 'Risco & Prevenção a Fraudes') {
+          draftReply = `Olá! Recebemos seu alerta prioritário. Por segurança, acionamos imediatamente a mesa de Prevenção a Fraudes para bloqueio preventivo e rastreamento das transações (${values.join(', ') || 'informadas'}). Nosso especialista entrará em contato em instantes pelo telefone ${phones[0] || 'cadastrado'}.`;
+        } else if (departamento === 'Formalização & Contratos') {
+          draftReply = `Prezados, confirmamos o recebimento da solicitação referente à análise contratual e conciliação (${values.join(', ') || 'em anexo'}). O protocolo foi encaminhado à equipe de Formalização & Contratos e retornaremos com a minuta/parecer dentro do prazo operacional.`;
+        } else {
+          draftReply = `Olá! Agradecemos o contato. Sua solicitação foi direcionada para a equipe de ${departamento} e já está em processamento. Em breve enviaremos a confirmação completa por aqui.`;
+        }
+
+        const senderNameMatch = emails[0] ? emails[0].split('@')[0].replace(/[._]/g, ' ') : 'Cliente Triagem IA';
+        const formattedSender = senderNameMatch.replace(/\b\w/g, l => l.toUpperCase());
+
+        return {
+          departamento,
+          urgencia,
+          sentimento,
+          senderName: formattedSender,
+          contactPhone: phones[0] || emails[0] || 'Não informado',
+          entities: {
+            emails: [...new Set(emails)],
+            telefones: [...new Set(phones)],
+            cpf_cnpj: [...new Set(docs)],
+            valores: [...new Set(values)]
+          },
+          draftReply,
+          formattedReport:
+            `[AGENTE DE TRIAGEM E AUTOMAÇÃO BACKOFFICE - RESULTADO]\n` +
+            `================================================================\n` +
+            `• Departamento Destino : ${departamento}\n` +
+            `• Nível de Urgência    : ${urgencia}\n` +
+            `• Sentimento Detectado : ${sentimento}\n\n` +
+            `1. ENTIDADES EXTRAÍDAS:\n` +
+            `   • E-mails  : ${emails.length ? emails.join(', ') : 'Nenhum'}\n` +
+            `   • Telefones: ${phones.length ? phones.join(', ') : 'Nenhum'}\n` +
+            `   • CPF/CNPJ : ${docs.length ? docs.join(', ') : 'Nenhum'}\n` +
+            `   • Valores  : ${values.length ? values.join(', ') : 'Nenhum'}\n\n` +
+            `2. RASCUNHO DE RESPOSTA AUTOMÁTICA:\n   "${draftReply}"`
+        };
+      }
+
+      // Renderizador reutilizável das 3 ferramentas (usado no Playground da Home e no Modal)
+      function mountInteractiveTool(containerEl, toolKey, prefix) {
+        if (!containerEl) return;
+
+        if (toolKey === 'contrato') {
+          containerEl.innerHTML = `
+            <div class="tool-sample-bar">
+              <button type="button" class="btn-sample-mini" id="${prefix}_loadLeasing">Carregar Contrato Exemplo (Leasing)</button>
+              <button type="button" class="btn-sample-mini" id="${prefix}_loadSaas">Carregar Contrato Exemplo (Software/IA)</button>
+            </div>
+            <div class="tool-field">
+              <label for="${prefix}_contractText">Texto do Contrato ou Cláusula para Análise (RAG):</label>
+              <textarea id="${prefix}_contractText" rows="5" placeholder="Cole aqui o texto do contrato...">${escapeHtml(SAMPLE_CONTRACTS.leasing)}</textarea>
+            </div>
+            <div class="tool-field">
+              <label for="${prefix}_contractQuestion">Pergunta sobre o contrato (Q&A Contextual):</label>
+              <input type="text" id="${prefix}_contractQuestion" value="Qual o valor da multa rescisória e qual o prazo de aviso prévio?">
+            </div>
+            <div style="margin-bottom: 14px;">
+              <button type="button" class="btn-dark" id="${prefix}_runContractBtn" style="background: var(--primary-blue); border: 1px solid #38bdf8;">Analisar Contrato e Extrair JSON</button>
+            </div>
+            <div class="playground-terminal" id="${prefix}_contractOutput">[PRONTO] Clique em "Analisar Contrato e Extrair JSON" para processar o texto acima...</div>
+          `;
+
+          document.getElementById(`${prefix}_loadLeasing`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_contractText`).value = SAMPLE_CONTRACTS.leasing;
+          });
+          document.getElementById(`${prefix}_loadSaas`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_contractText`).value = SAMPLE_CONTRACTS.saas;
+          });
+          document.getElementById(`${prefix}_runContractBtn`).addEventListener('click', () => {
+            const txt = document.getElementById(`${prefix}_contractText`).value;
+            const q = document.getElementById(`${prefix}_contractQuestion`).value;
+            document.getElementById(`${prefix}_contractOutput`).textContent = analyzeContractReal(txt, q);
+          });
+        } else if (toolKey === 'financeiro') {
+          containerEl.innerHTML = `
+            <div class="tool-sample-bar">
+              <button type="button" class="btn-sample-mini" id="${prefix}_scenCons">Cenário: Conservador Desenquadrado</button>
+              <button type="button" class="btn-sample-mini" id="${prefix}_scenMod">Cenário: Moderado Equilibrado</button>
+              <button type="button" class="btn-sample-mini" id="${prefix}_scenArr">Cenário: Arrojado Renda Fixa Alta</button>
+            </div>
+            <div class="tool-grid-2">
+              <div class="tool-field">
+                <label for="${prefix}_suitProfile">Perfil do Investidor:</label>
+                <select id="${prefix}_suitProfile">
+                  <option value="Conservador">Conservador (Meta: 80% RF / 15% FIIs / 5% Ações)</option>
+                  <option value="Moderado" selected>Moderado (Meta: 55% RF / 25% FIIs / 20% Ações)</option>
+                  <option value="Arrojado">Arrojado (Meta: 25% RF / 30% FIIs / 45% Ações)</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="${prefix}_valRF">Renda Fixa (R$):</label>
+                <input type="number" id="${prefix}_valRF" min="0" step="100" value="40000">
+              </div>
+              <div class="tool-field">
+                <label for="${prefix}_valFII">Fundos Imobiliários - FIIs (R$):</label>
+                <input type="number" id="${prefix}_valFII" min="0" step="100" value="25000">
+              </div>
+              <div class="tool-field">
+                <label for="${prefix}_valAcoes">Ações / Renda Variável (R$):</label>
+                <input type="number" id="${prefix}_valAcoes" min="0" step="100" value="35000">
+              </div>
+            </div>
+            <div style="margin-bottom: 14px;">
+              <button type="button" class="btn-dark" id="${prefix}_runSuitBtn" style="background: var(--primary-blue); border: 1px solid #38bdf8;">Calcular Suitability e Rebalanceamento</button>
+            </div>
+            <div class="playground-terminal" id="${prefix}_suitOutput">[PRONTO] Informe os valores da carteira e clique em "Calcular Suitability e Rebalanceamento"...</div>
+          `;
+
+          document.getElementById(`${prefix}_scenCons`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_suitProfile`).value = 'Conservador';
+            document.getElementById(`${prefix}_valRF`).value = 50000;
+            document.getElementById(`${prefix}_valFII`).value = 25000;
+            document.getElementById(`${prefix}_valAcoes`).value = 25000;
+          });
+          document.getElementById(`${prefix}_scenMod`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_suitProfile`).value = 'Moderado';
+            document.getElementById(`${prefix}_valRF`).value = 55000;
+            document.getElementById(`${prefix}_valFII`).value = 25000;
+            document.getElementById(`${prefix}_valAcoes`).value = 20000;
+          });
+          document.getElementById(`${prefix}_scenArr`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_suitProfile`).value = 'Arrojado';
+            document.getElementById(`${prefix}_valRF`).value = 70000;
+            document.getElementById(`${prefix}_valFII`).value = 15000;
+            document.getElementById(`${prefix}_valAcoes`).value = 15000;
+          });
+          document.getElementById(`${prefix}_runSuitBtn`).addEventListener('click', () => {
+            const p = document.getElementById(`${prefix}_suitProfile`).value;
+            const rf = document.getElementById(`${prefix}_valRF`).value;
+            const fii = document.getElementById(`${prefix}_valFII`).value;
+            const ac = document.getElementById(`${prefix}_valAcoes`).value;
+            document.getElementById(`${prefix}_suitOutput`).textContent = analyzeSuitabilityReal(p, rf, fii, ac);
+          });
+        } else if (toolKey === 'triagem') {
+          containerEl.innerHTML = `
+            <div class="tool-sample-bar">
+              <button type="button" class="btn-sample-mini" id="${prefix}_exFraude">Exemplo 1: Urgente / Fraude PIX</button>
+              <button type="button" class="btn-sample-mini" id="${prefix}_exContrato">Exemplo 2: Reembolso / Contrato</button>
+              <button type="button" class="btn-sample-mini" id="${prefix}_exDuvida">Exemplo 3: Dúvida Simples</button>
+            </div>
+            <div class="tool-field">
+              <label for="${prefix}_triagemText">E-mail ou Solicitação Operacional para Triagem:</label>
+              <textarea id="${prefix}_triagemText" rows="5" placeholder="Cole aqui a mensagem recebida do cliente...">${escapeHtml(SAMPLE_EMAILS.fraude)}</textarea>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+              <button type="button" class="btn-dark" id="${prefix}_runTriagemBtn" style="background: var(--primary-blue); border: 1px solid #38bdf8;">Classificar e Extrair Entidades</button>
+              <button type="button" class="btn-dark" id="${prefix}_sendTicketBtn" style="display: none; background: #15803d;">Enviar Ticket para Painel Admin (base.json)</button>
+            </div>
+            <div class="form-feedback" id="${prefix}_ticketFeedback" style="margin-bottom: 12px;"></div>
+            <div class="playground-terminal" id="${prefix}_triagemOutput">[PRONTO] Clique em "Classificar e Extrair Entidades" para processar a solicitação...</div>
+          `;
+
+          let lastTriagemResult = null;
+
+          document.getElementById(`${prefix}_exFraude`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_triagemText`).value = SAMPLE_EMAILS.fraude;
+          });
+          document.getElementById(`${prefix}_exContrato`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_triagemText`).value = SAMPLE_EMAILS.contrato;
+          });
+          document.getElementById(`${prefix}_exDuvida`).addEventListener('click', () => {
+            document.getElementById(`${prefix}_triagemText`).value = SAMPLE_EMAILS.duvida;
+          });
+
+          document.getElementById(`${prefix}_runTriagemBtn`).addEventListener('click', () => {
+            const raw = document.getElementById(`${prefix}_triagemText`).value;
+            const res = analyzeTriagemReal(raw);
+            if (!res) return;
+            lastTriagemResult = res;
+            document.getElementById(`${prefix}_triagemOutput`).textContent = res.formattedReport;
+            document.getElementById(`${prefix}_sendTicketBtn`).style.display = 'inline-flex';
+            document.getElementById(`${prefix}_ticketFeedback`).style.display = 'none';
+          });
+
+          document.getElementById(`${prefix}_sendTicketBtn`).addEventListener('click', () => {
+            if (!lastTriagemResult) return;
+            recordContactMessage({
+              nome: lastTriagemResult.senderName,
+              whatsapp: lastTriagemResult.contactPhone,
+              assunto: `[Triagem IA - ${lastTriagemResult.departamento}] ${lastTriagemResult.urgencia}`,
+              mensagem: `${document.getElementById(`${prefix}_triagemText`).value.trim()}\n\n--- Rascunho IA ---\n${lastTriagemResult.draftReply}`,
+              origem: 'Agente de Triagem IA',
+              targetFolder: 'Tickets IA Triagem'
+            });
+            const fb = document.getElementById(`${prefix}_ticketFeedback`);
+            fb.style.display = 'block';
+            fb.innerHTML = `<strong>Ticket registrado no Painel Admin!</strong> Classificado em <em>${escapeHtml(lastTriagemResult.departamento)}</em> na pasta <em>Tickets IA Triagem</em>.`;
+          });
+        }
+      }
+
+      // Monta a aba inicial do Playground na Home
+      const homeToolMount = document.getElementById('homeToolMount');
+      mountInteractiveTool(homeToolMount, 'contrato', 'home');
+
+      document.querySelectorAll('#homeToolTabs .preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#homeToolTabs .preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const toolKey = btn.getAttribute('data-tool');
+          mountInteractiveTool(homeToolMount, toolKey, 'home');
+        });
+      });
+
+      // =====================================================================
+      // 2. EFEITO TYPEWRITER NO HERO & CONTADORES ANIMADOS
+      // =====================================================================
+      const heroPhrases = [
+        "Inovação e código impulsionados pela IA Generativa",
+        "Analista de Contratos RAG, Suitability e Triagem IA",
+        "Arquitetura segura com SHA-256 e banco base.json"
+      ];
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+      const typewriterEl = document.getElementById('typewriterText');
+
+      function runTypewriter() {
+        const currentPhrase = heroPhrases[phraseIdx];
+        if (!isDeleting) {
+          typewriterEl.textContent = currentPhrase.slice(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === currentPhrase.length) {
+            isDeleting = true;
+            setTimeout(runTypewriter, 2200);
+            return;
+          }
+        } else {
+          typewriterEl.textContent = currentPhrase.slice(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            isDeleting = false;
+            phraseIdx = (phraseIdx + 1) % heroPhrases.length;
+          }
+        }
+        setTimeout(runTypewriter, isDeleting ? 35 : 65);
+      }
+      runTypewriter();
+
+      function animateCounter(el, target) {
+        if (!el) return;
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 25));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 30);
+      }
+
+      function updateHeroCounters() {
+        const currentDb = getDB();
+        if (!currentDb) return;
+        const totalProjects = currentDb.projects.length;
+        const totalUsers = currentDb.users.length;
+        const totalInteractions = currentDb.projects.reduce((acc, p) => acc + (p.likes || 0) + (p.views || 0), 0);
+
+        animateCounter(document.getElementById('counterProjects'), totalProjects);
+        animateCounter(document.getElementById('counterCreators'), totalUsers);
+        animateCounter(document.getElementById('counterInteractions'), totalInteractions);
+      }
+      updateHeroCounters();
+
+      // =====================================================================
+      // 3. RENDERIZAÇÃO DE PROJETOS, FILTROS, ORDENAÇÃO E CURTIDAS
+      // =====================================================================
+      const cardsGrid = document.getElementById('cardsGrid');
+      const likedSessionSet = new Set();
+
+      function renderProjectsGrid() {
+        db = getDB();
+        const loggedUser = getLoggedUser();
+        let list = [...db.projects];
+
+        if (activeCategory === 'Meus Projetos') {
+          if (!loggedUser) {
+            cardsGrid.innerHTML = `<div style="grid-column: 1/-1; background:#fff; padding:36px; text-align:center; border:1px solid var(--border-card); border-radius:4px;">
+              <p style="margin-bottom:14px; font-weight:600;">Faça login ou crie uma conta para visualizar e gerenciar seus próprios projetos.</p>
+              <button type="button" class="btn-dark" id="promptLoginFromGrid">Entrar / Criar Conta</button>
+            </div>`;
+            const btn = document.getElementById('promptLoginFromGrid');
+            if (btn) btn.addEventListener('click', () => openUserAuthModal('loginView'));
+            return;
+          }
+          list = list.filter(p => p.authorId === loggedUser.id);
+        } else if (activeCategory !== 'Todos') {
+          list = list.filter(p => p.category === activeCategory);
+        }
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          list = list.filter(p =>
+            p.title.toLowerCase().includes(q) ||
+            p.summary.toLowerCase().includes(q) ||
+            p.authorName.toLowerCase().includes(q) ||
+            p.techs.join(' ').toLowerCase().includes(q)
+          );
+        }
+
+        if (currentSort === 'likes') {
+          list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+        } else {
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        if (list.length === 0) {
+          cardsGrid.innerHTML = `<div style="grid-column: 1/-1; background:#fff; padding:36px; text-align:center; border:1px solid var(--border-card); border-radius:4px; color:#64748b;">
+            Nenhum projeto encontrado para este filtro. Que tal publicar o primeiro?
+          </div>`;
+          return;
+        }
+
+        cardsGrid.innerHTML = '';
+        list.forEach(proj => {
+          const isOwner = loggedUser && proj.authorId === loggedUser.id;
+          const isLiked = likedSessionSet.has(proj.id);
+          const card = document.createElement('div');
+          card.className = 'project-card';
+
+          const techsHtml = proj.techs.map(t => `<span class="mini-tech">${escapeHtml(t)}</span>`).join('');
+          const actionLabel = proj.toolKey ? 'Abrir Ferramenta' : 'Detalhes';
+
+          card.innerHTML = `
+            <div class="card-top-meta">
+              <span class="card-category-badge">${escapeHtml(proj.category)}</span>
+              <div class="card-metrics">
+                <span title="Visualizações">&#128065; ${proj.views || 0}</span>
+                <button type="button" class="like-btn ${isLiked ? 'liked' : ''}" data-like-id="${proj.id}" title="Curtir projeto">
+                  &#9829; ${proj.likes || 0}
+                </button>
+              </div>
+            </div>
+            <h3 data-open-id="${proj.id}">${escapeHtml(proj.title)}</h3>
+            <p>${escapeHtml(proj.summary)}</p>
+            <div class="card-tech-tags">${techsHtml}</div>
+            <div class="card-footer-info">
+              <span class="card-author">Por <strong>${escapeHtml(proj.authorName)}</strong></span>
+              <div class="card-actions-group">
+                ${isOwner ? `<button type="button" class="btn-card-edit" data-edit-id="${proj.id}">Editar</button>` : ''}
+                ${isOwner ? `<button type="button" class="btn-card-del" data-del-id="${proj.id}">Excluir</button>` : ''}
+                <button type="button" class="btn-card-detail" data-open-id="${proj.id}">${actionLabel}</button>
+              </div>
+            </div>
+          `;
+          cardsGrid.appendChild(card);
+        });
+
+        document.querySelectorAll('[data-like-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-like-id');
+            db = getDB();
+            const target = db.projects.find(p => p.id === id);
+            if (target) {
+              if (likedSessionSet.has(id)) {
+                likedSessionSet.delete(id);
+                target.likes = Math.max(0, (target.likes || 1) - 1);
+              } else {
+                likedSessionSet.add(id);
+                target.likes = (target.likes || 0) + 1;
+              }
+              saveDB(db);
+              renderProjectsGrid();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => {
+            openProjectDetailModal(el.getAttribute('data-open-id'));
+          });
+        });
+
+        document.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openProjectEditorModal(btn.getAttribute('data-edit-id'));
+          });
+        });
+
+        document.querySelectorAll('[data-del-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-del-id');
+            db = getDB();
+            const deletedProj = db.projects.find(p => p.id === id);
+            db.projects = db.projects.filter(p => p.id !== id);
+            saveDB(db);
+            if (deletedProj) {
+              addAuditLog('PROJETO_EXCLUIDO', deletedProj.authorName, `Projeto "${deletedProj.title}" removido.`);
+            }
+            renderProjectsGrid();
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeCategory = chip.getAttribute('data-cat');
+          renderProjectsGrid();
+        });
+      });
+
+      document.getElementById('sortProjectsSelect').addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        renderProjectsGrid();
+      });
+
+      const toggleSearch = document.getElementById('toggleSearch');
+      const searchBar = document.getElementById('searchBar');
+      const searchInput = document.getElementById('searchInput');
+
+      toggleSearch.addEventListener('click', () => {
+        searchBar.classList.toggle('open');
+        if (searchBar.classList.contains('open')) searchInput.focus();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProjectsGrid();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        renderProjectsGrid();
+      });
+
+      // Modal de Detalhes do Projeto (abre ferramenta funcional nos 3 principais)
+      const detailModal = document.getElementById('projectDetailModal');
+      const detailDemoConsole = document.getElementById('detailDemoConsole');
+      const modalInteractiveToolArea = document.getElementById('modalInteractiveToolArea');
+      const detailRunSimBtn = document.getElementById('detailRunSimBtn');
+      let currentModalProj = null;
+
+      function openProjectDetailModal(projId) {
+        db = getDB();
+        const proj = db.projects.find(p => p.id === projId);
+        if (!proj) return;
+
+        proj.views = (proj.views || 0) + 1;
+        saveDB(db);
+        renderProjectsGrid();
+
+        currentModalProj = proj;
+        document.getElementById('detailModalCategory').textContent = proj.category;
+        document.getElementById('detailModalTitle').textContent = proj.title;
+        document.getElementById('detailModalMeta').textContent = `Criado por ${proj.authorName} • ${proj.views} visualizações • ${proj.likes} curtidas`;
+        document.getElementById('detailModalDesc').textContent = proj.description;
+        document.getElementById('detailModalTech').innerHTML = `<strong>Tecnologias:</strong> ${proj.techs.map(escapeHtml).join(' • ')}`;
+
+        detailDemoConsole.classList.remove('visible');
+        modalInteractiveToolArea.innerHTML = '';
+
+        if (proj.toolKey) {
+          detailRunSimBtn.style.display = 'none';
+          mountInteractiveTool(modalInteractiveToolArea, proj.toolKey, 'modal');
+        } else {
+          detailRunSimBtn.style.display = 'inline-flex';
+        }
+
+        detailModal.classList.add('active');
+      }
+
+      detailRunSimBtn.addEventListener('click', () => {
+        if (!currentModalProj) return;
+        detailDemoConsole.classList.add('visible');
+        document.getElementById('detailDemoPrompt').textContent = currentModalProj.prompt || `> Executando ${currentModalProj.title}...`;
+        document.getElementById('detailDemoOutput').textContent = currentModalProj.output || `[SIMULAÇÃO CONCLUÍDA]\nProjeto "${currentModalProj.title}" executado com sucesso!`;
+      });
+
+      document.getElementById('closeDetailModal').addEventListener('click', () => detailModal.classList.remove('active'));
+      document.getElementById('detailContactLink').addEventListener('click', () => detailModal.classList.remove('active'));
+
+      // =====================================================================
+      // 4. CADASTRO E LOGIN DE USUÁRIOS (COM SHA-256 + SALT E RATE LIMITING)
+      // =====================================================================
+      const userAuthModal = document.getElementById('userAuthModal');
+      const userLoginForm = document.getElementById('userLoginForm');
+      const userRegisterForm = document.getElementById('userRegisterForm');
+      const userAuthError = document.getElementById('userAuthError');
+
+      function syncUserHeaderUI() {
+        const user = getLoggedUser();
+        const openAuthBtn = document.getElementById('openUserAuthBtn');
+        const loggedPill = document.getElementById('loggedUserPill');
+        const newProjBtn = document.getElementById('openNewProjectBtn');
+
+        if (user) {
+          openAuthBtn.style.display = 'none';
+          loggedPill.style.display = 'inline-flex';
+          newProjBtn.style.display = 'inline-flex';
+          document.getElementById('loggedUserNameDisplay').textContent = user.name.split(' ')[0];
+        } else {
+          openAuthBtn.style.display = 'inline-flex';
+          loggedPill.style.display = 'none';
+          newProjBtn.style.display = 'none';
+        }
+      }
+
+      function openUserAuthModal(defaultTab = 'loginView') {
+        userAuthError.style.display = 'none';
+        userAuthModal.classList.add('active');
+        switchAuthTab(defaultTab);
+      }
+
+      function switchAuthTab(view) {
+        document.querySelectorAll('.auth-tab').forEach(t => {
+          t.classList.toggle('active', t.getAttribute('data-auth-view') === view);
+        });
+        userLoginForm.style.display = view === 'loginView' ? 'block' : 'none';
+        userRegisterForm.style.display = view === 'registerView' ? 'block' : 'none';
+        userAuthError.style.display = 'none';
+      }
+
+      document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-view')));
+      });
+
+      document.getElementById('openUserAuthBtn').addEventListener('click', () => openUserAuthModal('loginView'));
+      document.getElementById('closeUserAuthModal').addEventListener('click', () => userAuthModal.classList.remove('active'));
+
+      // Login de Usuário Criador com SHA-256 + Rate Limiting
+      userLoginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginUserEmail').value.trim().toLowerCase();
+        const pass = document.getElementById('loginUserPass').value;
+
+        const waitSeconds = checkLockout('user_login');
+        if (waitSeconds > 0) {
+          userAuthError.style.display = 'block';
+          userAuthError.textContent = `Muitas tentativas falhas. Aguarde ${waitSeconds}s para tentar novamente.`;
+          return;
+        }
+
+        db = getDB();
+        const found = db.users.find(u => u.email.toLowerCase() === email);
+        if (!found) {
+          const locked = recordFailedAttempt('user_login', email);
+          userAuthError.style.display = 'block';
+          userAuthError.textContent = locked > 0
+            ? `Conta temporariamente bloqueada por ${locked}s devido a múltiplas tentativas falhas.`
+            : 'E-mail ou senha inválidos.';
+          return;
+        }
+
+        const computedHash = await hashPasswordSHA256(pass, found.salt);
+        if (computedHash !== found.passwordHash) {
+          const locked = recordFailedAttempt('user_login', email);
+          userAuthError.style.display = 'block';
+          userAuthError.textContent = locked > 0
+            ? `Conta temporariamente bloqueada por ${locked}s devido a múltiplas tentativas falhas.`
+            : 'E-mail ou senha inválidos.';
+          return;
+        }
+
+        resetFailedAttempts('user_login');
+        addAuditLog('LOGIN_USUARIO', found.email, `Usuário "${found.name}" autenticado com SHA-256.`);
+        setLoggedUser({ id: found.id, name: found.name, email: found.email, role: found.role });
+        userLoginForm.reset();
+        userAuthModal.classList.remove('active');
+      });
+
+      // Cadastro de Novo Usuário com SHA-256 + Salt
+      userRegisterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        db = getDB();
+        const name = document.getElementById('regUserName').value.trim();
+        const email = document.getElementById('regUserEmail').value.trim().toLowerCase();
+        const role = document.getElementById('regUserRole').value.trim();
+        const password = document.getElementById('regUserPass').value;
+
+        if (db.users.some(u => u.email.toLowerCase() === email)) {
+          userAuthError.style.display = 'block';
+          userAuthError.textContent = 'Este e-mail já está cadastrado. Faça login na aba "Entrar".';
+          return;
+        }
+
+        const salt = generateSalt();
+        const passwordHash = await hashPasswordSHA256(password, salt);
+
+        const newUser = {
+          id: 'usr-' + Date.now(),
+          name,
+          email,
+          role,
+          salt,
+          passwordHash,
+          createdAt: new Date().toISOString()
+        };
+
+        db.users.push(newUser);
+        saveDB(db);
+        addAuditLog('NOVO_USUARIO_CADASTRADO', email, `Conta criada para "${name}" (${role}) com hash SHA-256.`);
+        setLoggedUser({ id: newUser.id, name: newUser.name, email: newUser.email, role: newUser.role });
+        userRegisterForm.reset();
+        userAuthModal.classList.remove('active');
+      });
+
+      document.getElementById('userLogoutBtn').addEventListener('click', () => {
+        const u = getLoggedUser();
+        if (u) addAuditLog('LOGOUT_USUARIO', u.email, 'Sessão de usuário encerrada.');
+        setLoggedUser(null);
+      });
+
+      // Modal Criar / Editar Projeto
+      const projectEditorModal = document.getElementById('projectEditorModal');
+      const projectEditorForm = document.getElementById('projectEditorForm');
+
+      function openProjectEditorModal(editId = '') {
+        const user = getLoggedUser();
+        if (!user) {
+          openUserAuthModal('registerView');
+          return;
+        }
+
+        document.getElementById('editProjectId').value = editId;
+        if (editId) {
+          db = getDB();
+          const proj = db.projects.find(p => p.id === editId);
+          if (!proj) return;
+          document.getElementById('editorModalHeading').textContent = 'Editar Projeto';
+          document.getElementById('projTitleInput').value = proj.title;
+          document.getElementById('projCategoryInput').value = proj.category;
+          document.getElementById('projSummaryInput').value = proj.summary;
+          document.getElementById('projDescInput').value = proj.description;
+          document.getElementById('projTechInput').value = proj.techs.join(', ');
+          document.getElementById('projPromptInput').value = proj.prompt || '';
+        } else {
+          document.getElementById('editorModalHeading').textContent = 'Publicar Novo Projeto';
+          projectEditorForm.reset();
+        }
+        projectEditorModal.classList.add('active');
+      }
+
+      document.getElementById('openNewProjectBtn').addEventListener('click', () => openProjectEditorModal());
+      document.getElementById('heroPublishCta').addEventListener('click', () => openProjectEditorModal());
+      document.getElementById('closeProjectEditorModal').addEventListener('click', () => projectEditorModal.classList.remove('active'));
+
+      projectEditorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = getLoggedUser();
+        if (!user) return;
+
+        db = getDB();
+        const editId = document.getElementById('editProjectId').value;
+        const title = document.getElementById('projTitleInput').value.trim();
+        const category = document.getElementById('projCategoryInput').value;
+        const summary = document.getElementById('projSummaryInput').value.trim();
+        const description = document.getElementById('projDescInput').value.trim();
+        const techs = document.getElementById('projTechInput').value.split(',').map(t => t.trim()).filter(Boolean);
+        const promptVal = document.getElementById('projPromptInput').value.trim() || `> Executar pipeline IA: ${title}`;
+
+        if (editId) {
+          const idx = db.projects.findIndex(p => p.id === editId && p.authorId === user.id);
+          if (idx !== -1) {
+            db.projects[idx] = {
+              ...db.projects[idx],
+              title,
+              category,
+              summary,
+              description,
+              techs,
+              prompt: promptVal
+            };
+            addAuditLog('PROJETO_EDITADO', user.email, `Projeto "${title}" atualizado.`);
+          }
+        } else {
+          db.projects.unshift({
+            id: 'proj-' + Date.now(),
+            title,
+            category,
+            summary,
+            description,
+            techs,
+            prompt: promptVal,
+            output: `[SIMULAÇÃO IA • ${title.toUpperCase()}]\n• Autor: ${user.name}\n• Stack: ${techs.join(', ')}\n• Status: Execução concluída com sucesso e parâmetros validados.`,
+            authorId: user.id,
+            authorName: user.name,
+            likes: 1,
+            views: 1,
+            createdAt: Date.now()
+          });
+          addAuditLog('PROJETO_CRIADO', user.email, `Novo projeto "${title}" publicado no portfólio.`);
+        }
+
+        saveDB(db);
+        projectEditorForm.reset();
+        projectEditorModal.classList.remove('active');
+        renderProjectsGrid();
+      });
+
+      // =====================================================================
+      // 5. FORMULÁRIOS DE CONTATO -> GRAVAÇÃO EM 'base.json'
+      // =====================================================================
+      function applyWhatsMask(input) {
+        input.addEventListener('input', (e) => {
+          let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+          if (v.length > 6) e.target.value = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+          else if (v.length > 2) e.target.value = `(${v.slice(0,2)}) ${v.slice(2)}`;
+          else if (v.length > 0) e.target.value = `(${v}`;
+        });
+      }
+
+      const quickWhatsInput = document.getElementById('quickWhatsInput');
+      const fullWhatsInput = document.getElementById('fullWhatsInput');
+      applyWhatsMask(quickWhatsInput);
+      applyWhatsMask(fullWhatsInput);
+
+      function recordContactMessage({ nome, whatsapp, assunto, mensagem, origem, targetFolder }) {
+        db = getDB();
+        const defaultFolder = targetFolder && db.folders.includes(targetFolder)
+          ? targetFolder
+          : (db.folders.includes('Caixa de Entrada') ? 'Caixa de Entrada' : (db.folders[0] || 'Caixa de Entrada'));
+
+        db.messages.unshift({
+          id: 'msg-' + Date.now(),
+          nome,
+          whatsapp,
+          assunto,
+          mensagem,
+          origem,
+          pasta: defaultFolder,
+          dataEnvio: new Date().toLocaleString('pt-BR')
+        });
+        saveDB(db);
+        addAuditLog('NOVA_MENSAGEM_CONTATO', nome, `Mensagem recebida via ${origem} na pasta "${defaultFolder}".`);
+        if (isAdminAuth) renderAdminDashboard();
+      }
+
+      document.getElementById('quickContactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('quickNomeInput').value.trim();
+        const whatsapp = quickWhatsInput.value.trim();
+
+        recordContactMessage({
+          nome,
+          whatsapp,
+          assunto: 'Contato Rápido (Banner)',
+          mensagem: `Solicitação de contato rápido via WhatsApp (${whatsapp}).`,
+          origem: 'Contato Rápido'
+        });
+
+        const fb = document.getElementById('quickFormFeedback');
+        fb.style.display = 'block';
+        fb.innerHTML = `<strong>Solicitação registrada!</strong> Obrigado, ${escapeHtml(nome)}. Retornaremos em breve pelo WhatsApp ${escapeHtml(whatsapp)}.`;
+        e.target.reset();
+      });
+
+      document.getElementById('fullContactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('fullNomeInput').value.trim();
+        const whatsapp = fullWhatsInput.value.trim();
+        const assunto = document.getElementById('fullAssuntoInput').value;
+        const mensagem = document.getElementById('fullMensagemInput').value.trim();
+
+        recordContactMessage({
+          nome,
+          whatsapp,
+          assunto,
+          mensagem,
+          origem: 'Formulário Completo'
+        });
+
+        const fb = document.getElementById('fullFormFeedback');
+        fb.style.display = 'block';
+        fb.innerHTML = `<strong>Mensagem gravada em base.json!</strong> Obrigado, ${escapeHtml(nome)}. Sua solicitação sobre <em>"${escapeHtml(assunto)}"</em> foi recebida.`;
+        e.target.reset();
+      });
+
+      // =====================================================================
+      // 6. PAINEL ADMINISTRATIVO (SHA-256 + RATE LIMITING + TIMEOUT 15 MIN)
+      // =====================================================================
+      const adminOverlay = document.getElementById('adminOverlay');
+      const adminLoginBox = document.getElementById('adminLoginBox');
+      const adminDashboard = document.getElementById('adminDashboard');
+      const adminLoginError = document.getElementById('adminLoginError');
+
+      function resetAdminIdleTimer() {
+        if (adminIdleTimer) clearTimeout(adminIdleTimer);
+        if (!isAdminAuth) return;
+        adminIdleTimer = setTimeout(() => {
+          isAdminAuth = false;
+          adminDashboard.classList.remove('active');
+          adminLoginBox.style.display = 'block';
+          adminLoginError.style.display = 'block';
+          adminLoginError.textContent = 'Sessão administrativa encerrada automaticamente após 15 minutos de inatividade.';
+          addAuditLog('TIMEOUT_SESSAO_ADMIN', 'admin', 'Sessão encerrada por inatividade (15 min).');
+        }, ADMIN_TIMEOUT_MS);
+      }
+
+      ['click', 'keydown', 'mousemove'].forEach(evt => {
+        adminDashboard.addEventListener(evt, () => {
+          if (isAdminAuth) resetAdminIdleTimer();
+        });
+      });
+
+      function openAdminOverlay() {
+        adminOverlay.classList.add('active');
+        if (isAdminAuth) {
+          adminLoginBox.style.display = 'none';
+          adminDashboard.classList.add('active');
+          resetAdminIdleTimer();
+          renderAdminDashboard();
+        } else {
+          adminLoginBox.style.display = 'block';
+          adminDashboard.classList.remove('active');
+          adminLoginError.style.display = 'none';
+        }
+      }
+
+      document.getElementById('openAdminHeaderBtn').addEventListener('click', openAdminOverlay);
+      document.getElementById('openAdminFooterBtn').addEventListener('click', openAdminOverlay);
+      document.getElementById('closeAdminLoginBtn').addEventListener('click', () => adminOverlay.classList.remove('active'));
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = document.getElementById('adminUserInput').value.trim();
+        const pass = document.getElementById('adminPassInput').value;
+
+        const waitSeconds = checkLockout('admin_login');
+        if (waitSeconds > 0) {
+          adminLoginError.style.display = 'block';
+          adminLoginError.textContent = `Acesso bloqueado por segurança. Aguarde ${waitSeconds}s para tentar novamente.`;
+          return;
+        }
+
+        db = getDB();
+        const computedHash = await hashPasswordSHA256(pass, db.admin.salt);
+
+        if (user === db.admin.username && computedHash === db.admin.passwordHash) {
+          isAdminAuth = true;
+          resetFailedAttempts('admin_login');
+          addAuditLog('LOGIN_ADMIN_SUCESSO', user, 'Administrador autenticado via SHA-256 + Salt.');
+          adminLoginError.style.display = 'none';
+          e.target.reset();
+          adminLoginBox.style.display = 'none';
+          adminDashboard.classList.add('active');
+          resetAdminIdleTimer();
+          renderAdminDashboard();
+        } else {
+          const locked = recordFailedAttempt('admin_login', user || 'desconhecido');
+          adminLoginError.style.display = 'block';
+          adminLoginError.textContent = locked > 0
+            ? `Múltiplas falhas detectadas! Acesso bloqueado por ${locked} segundos.`
+            : 'Usuário ou senha administrativos inválidos.';
+        }
+      });
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        isAdminAuth = false;
+        if (adminIdleTimer) clearTimeout(adminIdleTimer);
+        addAuditLog('LOGOUT_ADMIN', 'admin', 'Administrador encerrou a sessão.');
+        adminDashboard.classList.remove('active');
+        adminOverlay.classList.remove('active');
+      });
+
+      document.querySelectorAll('.admin-tab-btn[data-admin-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn[data-admin-tab]').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.admin-panel-view').forEach(v => v.classList.remove('active'));
+          btn.classList.add('active');
+          const tabId = btn.getAttribute('data-admin-tab');
+          document.getElementById(tabId).classList.add('active');
+          if (tabId === 'tabBaseJson') renderJsonViewer();
+          if (tabId === 'tabAuditoria') renderAuditLogs();
+        });
+      });
+
+      function renderAdminDashboard() {
+        db = getDB();
+        renderAdminFolders();
+        renderAdminMessages();
+        renderJsonViewer();
+        renderAuditLogs();
+      }
+
+      function renderAuditLogs() {
+        const tbody = document.getElementById('auditLogsTableBody');
+        if (!tbody) return;
+        const current = getDB();
+        if (!current || !Array.isArray(current.auditLogs)) return;
+        tbody.innerHTML = current.auditLogs.map(log => `
+          <tr>
+            <td>${escapeHtml(log.timestamp)}</td>
+            <td><strong>${escapeHtml(log.event)}</strong></td>
+            <td>${escapeHtml(log.identifier)}</td>
+            <td>${escapeHtml(log.details)}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('clearAuditLogsBtn').addEventListener('click', () => {
+        db = getDB();
+        db.auditLogs = [];
+        saveDB(db);
+        addAuditLog('LOGS_LIMPOS', 'admin', 'Histórico anterior de auditoria limpo pelo administrador.');
+      });
+
+      function renderAdminFolders() {
+        const listEl = document.getElementById('adminFolderList');
+        const bulkSelect = document.getElementById('bulkMoveFolderSelect');
+        listEl.innerHTML = '';
+        bulkSelect.innerHTML = '<option value="">Mover selecionadas para...</option>';
+
+        const allItem = document.createElement('li');
+        allItem.className = 'folder-item' + (adminSelectedFolder === 'Todas' ? ' active' : '');
+        allItem.innerHTML = `<span>Todas as Mensagens</span><span class="folder-count">${db.messages.length}</span>`;
+        allItem.addEventListener('click', () => {
+          adminSelectedFolder = 'Todas';
+          renderAdminDashboard();
+        });
+        listEl.appendChild(allItem);
+
+        db.folders.forEach(folder => {
+          const count = db.messages.filter(m => m.pasta === folder).length;
+          const li = document.createElement('li');
+          li.className = 'folder-item' + (adminSelectedFolder === folder ? ' active' : '');
+          li.innerHTML = `<span>${escapeHtml(folder)}</span><span class="folder-count">${count}</span>`;
+          li.addEventListener('click', () => {
+            adminSelectedFolder = folder;
+            renderAdminDashboard();
+          });
+          listEl.appendChild(li);
+
+          const opt = document.createElement('option');
+          opt.value = folder;
+          opt.textContent = folder;
+          bulkSelect.appendChild(opt);
+        });
+      }
+
+      document.getElementById('createFolderBtn').addEventListener('click', () => {
+        const input = document.getElementById('newFolderNameInput');
+        const name = input.value.trim();
+        if (!name) return;
+        db = getDB();
+        if (!db.folders.includes(name)) {
+          db.folders.push(name);
+          saveDB(db);
+          addAuditLog('PASTA_CRIADA', 'admin', `Nova pasta "${name}" adicionada.`);
+          input.value = '';
+          renderAdminDashboard();
+        }
+      });
+
+      function renderAdminMessages() {
+        const container = document.getElementById('adminMessagesList');
+        document.getElementById('currentFolderTitle').textContent = `Pasta: ${adminSelectedFolder}`;
+        document.getElementById('selectAllMsgsCheckbox').checked = false;
+        container.innerHTML = '';
+
+        const filtered = adminSelectedFolder === 'Todas'
+          ? db.messages
+          : db.messages.filter(m => m.pasta === adminSelectedFolder);
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="background:#fff; border:1px dashed #cbd5e1; padding:34px; text-align:center; color:#64748b; border-radius:4px;">Nenhuma mensagem nesta pasta.</div>`;
+          return;
+        }
+
+        filtered.forEach(msg => {
+          const card = document.createElement('div');
+          card.className = 'msg-card';
+          const folderOpts = db.folders.map(f => `<option value="${escapeHtml(f)}" ${msg.pasta === f ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('');
+
+          card.innerHTML = `
+            <div class="msg-card-header">
+              <div class="msg-sender-info">
+                <input type="checkbox" class="admin-msg-cb" data-id="${msg.id}">
+                <div>
+                  <h4>${escapeHtml(msg.nome)}</h4>
+                  <div class="msg-meta">Contato: <strong>${escapeHtml(msg.whatsapp)}</strong> &bull; ${escapeHtml(msg.origem)} &bull; ${escapeHtml(msg.dataEnvio)}</div>
+                </div>
+              </div>
+              <span class="msg-folder-pill">${escapeHtml(msg.pasta)}</span>
+            </div>
+            <div class="msg-subject">Assunto: ${escapeHtml(msg.assunto)}</div>
+            <div class="msg-text">${escapeHtml(msg.mensagem)}</div>
+            <div class="msg-card-actions">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Mover para:</label>
+                <select class="toolbar-select single-folder-sel" data-id="${msg.id}">${folderOpts}</select>
+              </div>
+              <button type="button" class="btn-danger-sm single-del-msg" data-id="${msg.id}">Apagar</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        document.querySelectorAll('.single-folder-sel').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            db = getDB();
+            const m = db.messages.find(item => item.id === e.target.getAttribute('data-id'));
+            if (m) {
+              m.pasta = e.target.value;
+              saveDB(db);
+              renderAdminDashboard();
+            }
+          });
+        });
+
+        document.querySelectorAll('.single-del-msg').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            db = getDB();
+            const id = e.target.getAttribute('data-id');
+            db.messages = db.messages.filter(item => item.id !== id);
+            saveDB(db);
+            addAuditLog('MENSAGEM_APAGADA', 'admin', `Registro ${id} excluído do banco base.json.`);
+            renderAdminDashboard();
+          });
+        });
+      }
+
+      document.getElementById('selectAllMsgsCheckbox').addEventListener('change', (e) => {
+        document.querySelectorAll('.admin-msg-cb').forEach(cb => cb.checked = e.target.checked);
+      });
+
+      document.getElementById('bulkMoveBtn').addEventListener('click', () => {
+        const folder = document.getElementById('bulkMoveFolderSelect').value;
+        if (!folder) return;
+        const ids = Array.from(document.querySelectorAll('.admin-msg-cb:checked')).map(cb => cb.getAttribute('data-id'));
+        if (!ids.length) return;
+        db = getDB();
+        db.messages.forEach(m => { if (ids.includes(m.id)) m.pasta = folder; });
+        saveDB(db);
+        renderAdminDashboard();
+      });
+
+      document.getElementById('bulkDeleteBtn').addEventListener('click', () => {
+        const ids = Array.from(document.querySelectorAll('.admin-msg-cb:checked')).map(cb => cb.getAttribute('data-id'));
+        if (!ids.length) return;
+        db = getDB();
+        db.messages = db.messages.filter(m => !ids.includes(m.id));
+        saveDB(db);
+        addAuditLog('MENSAGENS_APAGADAS_LOTE', 'admin', `${ids.length} registro(s) excluídos.`);
+        renderAdminDashboard();
+      });
+
+      // Visualizar / Exportar / Importar base.json (sem senhas em texto plano)
+      function renderJsonViewer() {
+        const pre = document.getElementById('jsonViewerPre');
+        if (pre) pre.textContent = JSON.stringify(getDB(), null, 2);
+      }
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(getDB(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'base.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        addAuditLog('EXPORT_BASE_JSON', 'admin', 'Backup base.json exportado (credenciais protegidas por SHA-256).');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && imported.admin && imported.admin.passwordHash && Array.isArray(imported.messages)) {
+              saveDB(imported);
+              addAuditLog('IMPORT_BASE_JSON', 'admin', 'Arquivo base.json importado com sucesso.');
+              renderAdminDashboard();
+              renderProjectsGrid();
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Trocar Senha do Admin (gera novo Salt + SHA-256)
+      document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('changePassError');
+        const okBox = document.getElementById('changePassSuccess');
+        errBox.style.display = 'none';
+        okBox.style.display = 'none';
+
+        const curr = document.getElementById('currentPassInput').value;
+        const next = document.getElementById('newPassInput').value;
+        const conf = document.getElementById('confirmNewPassInput').value;
+
+        db = getDB();
+        const currHash = await hashPasswordSHA256(curr, db.admin.salt);
+        if (currHash !== db.admin.passwordHash) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'A senha atual está incorreta.';
+          return;
+        }
+        if (next.length < 6) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'A nova senha deve ter no mínimo 6 caracteres.';
+          return;
+        }
+        if (next !== conf) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'A nova senha e a confirmação não coincidem.';
+          return;
+        }
+
+        const newSalt = generateSalt();
+        const newHash = await hashPasswordSHA256(next, newSalt);
+
+        db.admin.salt = newSalt;
+        db.admin.passwordHash = newHash;
+        db.admin.updatedAt = new Date().toISOString();
+        saveDB(db);
+        addAuditLog('SENHA_ADMIN_ALTERADA', 'admin', 'Nova senha criptografada com SHA-256 + Salt único.');
+        e.target.reset();
+        okBox.style.display = 'block';
+        okBox.textContent = 'Senha do administrador atualizada com criptografia SHA-256 + Salt em base.json!';
+      });
+
+      // =====================================================================
+      // 7. MENU MOBILE E INICIALIZAÇÃO
+      // =====================================================================
+      const mainNav = document.getElementById('mainNav');
+      document.getElementById('toggleMobileMenu').addEventListener('click', () => {
+        mainNav.classList.toggle('mobile-open');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          mainNav.classList.remove('mobile-open');
+        });
+      });
+
+      syncUserHeaderUI();
+      renderProjectsGrid();
+    });
+  </script>
+</body>
+</html>
